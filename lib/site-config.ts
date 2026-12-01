@@ -7,7 +7,7 @@ export const siteConfig = {
   currency: "AED",
   instagramUrl: "https://www.instagram.com/vrunisexsalon_dxb/",
   instagramHandle: "vrunisexsalon_dxb",
-  facebookUrl: "https://facebook.com/",
+  facebookUrl: "https://www.facebook.com/vrsalondubai",
   // Placeholder search link — swap for the real Google Business Profile
   // review link (e.g. a g.page/r/.../review short link) once available.
   googleReviewsUrl:
