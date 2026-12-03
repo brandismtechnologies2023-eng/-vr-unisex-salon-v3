@@ -17,17 +17,10 @@ const formatPrice = (n: number) => `${siteConfig.currency} ${n.toLocaleString("e
 export default function TreatmentCard({ treatment }: TreatmentCardProps) {
   const hasSummary = !!(treatment.bestFor || treatment.result);
 
-  // Cards without their own price show the sum of the items listed on them
-  // (the salon's choice), but only once every item has a price — a partial
-  // sum would understate the card. Computed, so it follows item price edits.
-  const features = treatment.features ?? [];
-  const itemPrices = features
-    .map((f) => treatment.featurePrices?.[f.trim()])
-    .filter((p): p is number => p != null);
-  const allItemsPriced = features.length > 0 && itemPrices.length === features.length;
-  const headerPrice =
-    treatment.price ?? (allItemsPriced ? itemPrices.reduce((a, b) => a + b, 0) : undefined);
-  const headerFrom = treatment.price != null && !!treatment.priceFrom;
+  // Only a card's own price goes beside its name; cards that price each
+  // listed service show those prices alone, with no total.
+  const headerPrice = treatment.price;
+  const headerFrom = !!treatment.priceFrom;
 
   return (
     <div className="flex flex-col rounded-2xl border border-zinc-100 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">

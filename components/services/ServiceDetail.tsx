@@ -572,6 +572,9 @@ export default function ServiceDetail({ service, phone, instagramFeed }: Service
                 key={media.id}
                 media={media}
                 onClick={() => setActivePortfolioId(media.id)}
+                // The card's media is absolutely positioned, so it needs a
+                // shape of its own or it collapses to zero height.
+                className="aspect-square"
               />
             ))}
           </div>
