@@ -44,12 +44,12 @@ function SocialLinks({ member, className = "" }: { member: TeamMember; className
   );
 }
 
-// Square panel matches the 1:1 cutout, so the tint reads as the backdrop
-// behind each person and can swap colour on hover.
+// Square panel matching the 1:1 team photos; the tint only shows while the
+// photo loads.
 function Portrait({ member, className = "" }: { member: TeamMember; className?: string }) {
   return (
     <div
-      className={`relative aspect-square overflow-hidden rounded-2xl bg-primary/50 transition-colors duration-300 group-hover:bg-secondary ${className}`}
+      className={`relative aspect-square overflow-hidden rounded-2xl bg-primary/50 ${className}`}
     >
       <Image
         src={member.image}
@@ -111,7 +111,9 @@ export default async function MeetTheTeam({ variant = "detailed" }: MeetTheTeamP
                     {member.role}
                   </p>
                   <span className="mt-4 block h-px w-12 bg-third/40" />
-                  <p className="mt-4 leading-relaxed text-zinc-600">{member.bio}</p>
+                  {member.bio && (
+                    <p className="mt-4 leading-relaxed text-zinc-600">{member.bio}</p>
+                  )}
                   <SocialLinks member={member} className="mt-6" />
                 </div>
               </div>
