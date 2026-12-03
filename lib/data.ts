@@ -76,6 +76,12 @@ const coreServices: Service[] = [
           "Classic Pedicure",
           "Classic Manicure & Pedicure",
         ],
+        // Brochure prices; each "& Pedicure" combo is the sum of its two parts.
+        featurePrices: {
+          "Classic Manicure": 149,
+          "Classic Pedicure": 179,
+          "Classic Manicure & Pedicure": 328,
+        },
       },
       {
         id: "french-finish",
@@ -105,6 +111,14 @@ const coreServices: Service[] = [
           "Gelish French Pedicure",
           "Gelish French Manicure & Pedicure",
         ],
+        featurePrices: {
+          "Gelish Manicure": 199,
+          "Gelish Pedicure": 229,
+          "Gelish Manicure & Pedicure": 428,
+          "Gelish French Manicure": 219,
+          "Gelish French Pedicure": 249,
+          "Gelish French Manicure & Pedicure": 468,
+        },
       },
       {
         id: "nail-maintenance",
@@ -540,6 +554,8 @@ const coreServices: Service[] = [
     treatments: [
       {
         id: "womens-haircut-styling",
+        price: 299,
+        priceFrom: true,
         category: "Haircut",
         name: "Classic Haircuts ",
         // tagline: "Complete Transformation or Refreshed Look",
@@ -548,6 +564,8 @@ const coreServices: Service[] = [
       },
       {
         id: "hair-trim-shape-up",
+        price: 299,
+        priceFrom: true,
         category: "Haircut",
         name: "Layered Haircuts",
         // tagline: "Maintain Your Style, Restore Your Balance",
@@ -556,6 +574,8 @@ const coreServices: Service[] = [
       },
       {
         id: "layered-haircut",
+        price: 299,
+        priceFrom: true,
         category: "Haircut",
         name: "Bob & Lob Styles",
         // tagline: "Add Dimension, Volume & Natural Movement",
@@ -564,6 +584,8 @@ const coreServices: Service[] = [
       },
       {
         id: "long-hair-shaping",
+        price: 299,
+        priceFrom: true,
         category: "Haircut",
         name: "Long Hair Shaping",
         // tagline: "Polished, Salon-Perfect Finish",
@@ -572,6 +594,8 @@ const coreServices: Service[] = [
       },
       {
         id: "fringe-face-framing-styles",
+        price: 299,
+        priceFrom: true,
         category: "Haircut",
         name: "Fringe & Face-Framing Styles",
         // tagline: "Polished, Salon-Perfect Finish",
@@ -580,6 +604,8 @@ const coreServices: Service[] = [
       },
       {
         id: "hair-restyling-complete-makeovers",
+        price: 299,
+        priceFrom: true,
         category: "Haircut",
         name: "Hair Restyling & Complete Makeovers",
         // tagline: "Polished, Salon-Perfect Finish",
@@ -766,6 +792,7 @@ const coreServices: Service[] = [
     treatments: [
       {
         id: "classic-haircut",
+        price: 149,
         category: "Grooming",
         name: "Hair Styling",
         description:
@@ -773,6 +800,7 @@ const coreServices: Service[] = [
       },
       {
         id: "fade-haircut",
+        price: 149,
         category: "Grooming",
         name: "Fade Haircut",
         description:
@@ -780,6 +808,8 @@ const coreServices: Service[] = [
       },
       {
         id: "taper-cut",
+        price: 79,
+        priceFrom: true,
         category: "Grooming",
         name: "Beard Grooming",
         description:
@@ -787,6 +817,8 @@ const coreServices: Service[] = [
       },
       {
         id: "modern-trendy-styles",
+        price: 149,
+        priceFrom: true,
         category: "Grooming",
         name: "Hair & Beard Colour",
         description:
@@ -794,6 +826,8 @@ const coreServices: Service[] = [
       },
       {
         id: "hair-wash-blow-dry",
+        price: 179,
+        priceFrom: true,
         category: "Grooming",
         name: "Hair & Scalp Care",
         description:
@@ -801,6 +835,8 @@ const coreServices: Service[] = [
         },
         {
         id: "hand-foot-care",
+        price: 149,
+        priceFrom: true,
         category: "Grooming",
         name: "Hand & Foot Care ",
         description:
@@ -808,6 +844,8 @@ const coreServices: Service[] = [
         },
         {
         id: "mens-waxing",
+        price: 39,
+        priceFrom: true,
         category: "Grooming",
         name: "Men's Waxing",
         description:
@@ -972,6 +1010,8 @@ const coreServices: Service[] = [
     treatments: [
       {
         id: "anti-frizz-treatment",
+        price: 399,
+        priceFrom: true,
         category: "Treatment",
         name: "Keratin Treatment",
         // tagline: "For Hair That Refuses to Behave",
@@ -988,6 +1028,8 @@ const coreServices: Service[] = [
       },
       {
         id: "hair-smoothening",
+        price: 499,
+        priceFrom: true,
         category: "Treatment",
         name: "Brazilian Blowout",
         // tagline: "For a Naturally Straight, Polished Look",
@@ -996,6 +1038,8 @@ const coreServices: Service[] = [
       },
       {
         id: "hair-perming-curling",
+        price: 299,
+        priceFrom: true,
         category: "Treatment",
         name: "Ola plex Hair Therapy",
         // tagline: "Permanent Curls That Actually Hold Shape",
@@ -1004,6 +1048,8 @@ const coreServices: Service[] = [
       },
       {
         id: "protein-hair-botox",
+        price: 279,
+        priceFrom: true,
         category: "Treatment",
         name: "Hair Spa",
         // tagline: "Repair First. Style Later.",
@@ -1020,6 +1066,8 @@ const coreServices: Service[] = [
       },
       {
         id: "japanese-straightening",
+        price: 399,
+        priceFrom: true,
         category: "Treatment",
         name: "Japanese Straightening",
         // tagline: "Permanent Straight Hair With a Sleek Finish",
@@ -1410,6 +1458,7 @@ const coreServices: Service[] = [
           "French Finish  ",
           "Ombre Finish  ",
         ],
+        featurePrices: { "Acrylic Full Set": 349, "Acrylic Refills": 299 },
       },
       {
         id: "gel-nail-extensions",
@@ -1625,6 +1674,8 @@ const coreServices: Service[] = [
     treatments: [
       {
         id: "global-hair-color",
+        price: 399,
+        priceFrom: true,
         category: "For Women",
         name: "Global Hair Colour",
         description:
@@ -1632,6 +1683,8 @@ const coreServices: Service[] = [
       },
       {
         id: "root-touch-up",
+        price: 299,
+        priceFrom: true,
         category: "For Women",
         name: "Root Touch-Up",
         description:
@@ -1641,6 +1694,8 @@ const coreServices: Service[] = [
       },
       {
         id: "highlights",
+        price: 299,
+        priceFrom: true,
         category: "For Women",
         name: "Root Touch-Up ",
         description:
@@ -1648,6 +1703,8 @@ const coreServices: Service[] = [
         },
       {
         id: "lowlights",
+        price: 499,
+        priceFrom: true,
         category: "For Women",
         name: "Highlights ",
         description:
@@ -1655,6 +1712,8 @@ const coreServices: Service[] = [
       },
       {
         id: "balayage",
+        price: 499,
+        priceFrom: true,
         category: "For Women",
         name: "Balayage",
         description:
@@ -1662,6 +1721,8 @@ const coreServices: Service[] = [
         },
       {
         id: "ombre-hair-color",
+        price: 499,
+        priceFrom: true,
         category: "For Women",
         name: "Ombre",
         description:
@@ -1873,6 +1934,8 @@ const coreServices: Service[] = [
     treatments: [
       {
         id: "full-body-wax",
+        price: 49,
+        priceFrom: true,
         category: "Waxing",
         name: "Facial Waxing ",
         description:
@@ -1908,6 +1971,7 @@ const coreServices: Service[] = [
       },
       {
         id: "underarm-wax",
+        price: 399,
         category: "Waxing",
         name: "Full Body Waxing ",
         description:
@@ -1915,6 +1979,8 @@ const coreServices: Service[] = [
       },
       {
         id: "eyebrow-threading",
+        price: 49,
+        priceFrom: true,
         category: "Threading",
         name: "Ladies Threading Services ",
         description:
@@ -2325,6 +2391,7 @@ const coreServices: Service[] = [
     treatments: [
       {
         id: "classic-eyelash-extensions",
+        price: 349,
         category: "Lashes",
         name: "Classic Full Set Lashes ",
         description:
@@ -2334,6 +2401,7 @@ const coreServices: Service[] = [
       },
       {
         id: "volume-eyelash-extensions",
+        price: 399,
         category: "Lashes",
         name: "Volume Full Set Lashes ",
         description:
@@ -2357,6 +2425,7 @@ const coreServices: Service[] = [
           "Classic Lash Refill  ",
           "Volume Lash Refill  ",
         ],
+        featurePrices: { "Classic Lash Refill": 249, "Volume Lash Refill": 299 },
       },
       {
         id: "eyelash-refill",
@@ -2367,6 +2436,7 @@ const coreServices: Service[] = [
         },
       {
         id: "eyelash-removal",
+        price: 199,
         category: "Lashes",
         name: "Professional Eyelash Removal ",
         description:
@@ -2552,6 +2622,7 @@ const coreServices: Service[] = [
     treatments: [
       {
         id: "day-makeup",
+        price: 399,
         category: "Makeup",
         name: "Day Light Expression Makeup ",
         description:
@@ -2559,6 +2630,7 @@ const coreServices: Service[] = [
       },
       {
         id: "evening-party-makeup",
+        price: 499,
         category: "Makeup",
         name: "Evening Glam Makeup",
         description:
@@ -3065,6 +3137,7 @@ export const facialTreatmentsService: Service = {
         "Restore your skin's natural radiance and improve dull or uneven skin tone with treatments designed to brighten and refresh.",
       featuresLabel: "Treatments",
       features: ["Fruit Facial", "Gold Facial", "Diamond Facial", "Platinum Facial", "Clean Up Facial"],
+      featurePrices: { "Gold Facial": 349, "Diamond Facial": 399, "Clean Up Facial": 279 },
     },
     {
       id: "tan-removal-skin-brightening",
@@ -3073,6 +3146,7 @@ export const facialTreatmentsService: Service = {
       description: "Reduce tanning, revive tired-looking skin, and reveal a brighter, healthier complexion.",
       featuresLabel: "Treatments",
       features: ["D-Tan", "D-Tan Facial"],
+      featurePrices: { "D-Tan": 149, "D-Tan Facial": 399 },
     },
     {
       id: "deep-cleansing-hydration",
@@ -3081,6 +3155,7 @@ export const facialTreatmentsService: Service = {
       description: "Perfect for congested, dehydrated, or tired skin that needs intensive cleansing and nourishment.",
       featuresLabel: "Treatments",
       features: ["Deep Cleansing Facial", "HydraFacial", "O3 Facial", "O3 Double Mask Facial"],
+      featurePrices: { "Deep Cleansing Facial": 349, HydraFacial: 499, "O3 Facial": 399, "O3 Double Mask Facial": 449 },
     },
     {
       id: "anti-ageing-skin-rejuvenation",
@@ -3089,6 +3164,7 @@ export const facialTreatmentsService: Service = {
       description: "Designed to improve skin texture, restore firmness, and reduce visible signs of ageing while promoting healthier-looking skin.",
       featuresLabel: "Treatments",
       features: ["Dr. Renaud Facial", "Anti-ageing Facial"],
+      featurePrices: { "Dr. Renaud Facial": 399, "Anti-ageing Facial": 349 },
     },
     {
       id: "acne-care-treatments",
@@ -3097,6 +3173,7 @@ export const facialTreatmentsService: Service = {
       description: "Professional treatments that help cleanse pores, calm irritated skin, and improve the appearance of acne-prone skin.",
       featuresLabel: "Treatment",
       features: ["Acne Treatment Facial"],
+      featurePrices: { "Acne Treatment Facial": 449 },
     },
     {
       id: "korean-japanese-facial-experiences",
@@ -3105,6 +3182,7 @@ export const facialTreatmentsService: Service = {
       description: "Experience advanced skincare inspired by Korean and Japanese beauty rituals, combining professional skincare with deep relaxation.",
       featuresLabel: "Treatments",
       features: ["Korean Facial", "Korean Facial with Spa", "Japanese Spa Facial"],
+      featurePrices: { "Korean Facial": 399, "Korean Facial with Spa": 499 },
     },
   ],
   comparison: {
@@ -3807,6 +3885,7 @@ export const siteContent = {
     resultLabelFallback: "Result",
     noteLabelFallback: "Note",
     bookLabel: "Book This Treatment",
+    priceFromLabel: "From",
   },
 
   serviceCard: {

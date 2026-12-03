@@ -12,12 +12,38 @@ interface TreatmentCardProps {
   treatment: ServiceTreatment;
 }
 
+const formatPrice = (n: number) => `${siteConfig.currency} ${n.toLocaleString("en-US")}`;
+
 export default function TreatmentCard({ treatment }: TreatmentCardProps) {
   const hasSummary = !!(treatment.bestFor || treatment.result);
 
+  // Cards without their own price show the sum of the items listed on them
+  // (the salon's choice), but only once every item has a price — a partial
+  // sum would understate the card. Computed, so it follows item price edits.
+  const features = treatment.features ?? [];
+  const itemPrices = features
+    .map((f) => treatment.featurePrices?.[f.trim()])
+    .filter((p): p is number => p != null);
+  const allItemsPriced = features.length > 0 && itemPrices.length === features.length;
+  const headerPrice =
+    treatment.price ?? (allItemsPriced ? itemPrices.reduce((a, b) => a + b, 0) : undefined);
+  const headerFrom = treatment.price != null && !!treatment.priceFrom;
+
   return (
     <div className="flex flex-col rounded-2xl border border-zinc-100 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
-      <h3 className="text-lg font-semibold text-secondary">{treatment.name}</h3>
+      <div className="flex items-start justify-between gap-3">
+        <h3 className="text-lg font-semibold text-secondary">{treatment.name}</h3>
+        {headerPrice != null && (
+          <p className="shrink-0 whitespace-nowrap text-right leading-tight">
+            {headerFrom && (
+              <span className="block text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+                {content.priceFromLabel}
+              </span>
+            )}
+            <span className="text-lg font-semibold text-secondary">{formatPrice(headerPrice)}</span>
+          </p>
+        )}
+      </div>
 
       {treatment.tagline && (
         <p className="mt-1 text-sm italic text-third">{treatment.tagline}</p>
@@ -36,12 +62,21 @@ export default function TreatmentCard({ treatment }: TreatmentCardProps) {
             {treatment.featuresLabel ?? content.featuresLabelFallback}
           </p>
           <ul className="mt-3 space-y-2">
-            {treatment.features.map((feature, i) => (
-              <li key={`${feature}-${i}`} className="flex items-start gap-2 text-sm text-zinc-700">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-third" />
-                {feature}
-              </li>
-            ))}
+            {treatment.features.map((feature, i) => {
+              // Some stored feature labels carry trailing spaces.
+              const price = treatment.featurePrices?.[feature.trim()];
+              return (
+                <li key={`${feature}-${i}`} className="flex items-start gap-2 text-sm text-zinc-700">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-third" />
+                  <span className="flex-1">{feature}</span>
+                  {price != null && (
+                    <span className="shrink-0 whitespace-nowrap font-semibold text-secondary">
+                      {formatPrice(price)}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </>
       )}
