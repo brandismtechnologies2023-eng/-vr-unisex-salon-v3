@@ -3326,7 +3326,7 @@ export const team: TeamMember[] = [
     id: "4",
     name: "Pramod",
     role: "Stylist",
-    bio: "",
+    bio: "Driven by his passion for hairstyling, Pramod brings creativity, precision, and a keen eye for detail to every appointment. Known for his patient, friendly approach and for truly understanding what each client wants, he creates cuts and styles that feel personal and leave every client looking and feeling their best.",
     image: "/images/our-team/team4.webp",
   },
 ];
