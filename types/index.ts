@@ -9,12 +9,20 @@ export interface ServiceTreatment {
   category: string;
   name: string;
   description: string;
+  // Card-level price shown beside the name (in siteConfig.currency).
+  // priceFrom shows it as "From …" — for cards covering several priced
+  // services, or prices that depend on hair length.
+  price?: number;
+  priceFrom?: boolean;
   // Optional: some treatments are described by prose and an outcome alone,
   // with no bullet list.
   features?: string[];
   // Heading above the feature list — varies per treatment ("What you get",
   // "Benefits", "Styling options"). Defaults to "Features".
   featuresLabel?: string;
+  // Price (in siteConfig.currency) shown beside a feature, keyed by the
+  // feature's text (trimmed). Features without an entry show no price.
+  featurePrices?: Record<string, number>;
   tagline?: string;
   bestFor?: string;
   // Label for the suitability line — "Best for" by default, but the copy
