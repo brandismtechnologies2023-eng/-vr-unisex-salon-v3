@@ -2391,7 +2391,6 @@ const coreServices: Service[] = [
     treatments: [
       {
         id: "classic-eyelash-extensions",
-        price: 349,
         category: "Lashes",
         name: "Classic Full Set Lashes ",
         description:
@@ -2401,7 +2400,6 @@ const coreServices: Service[] = [
       },
       {
         id: "volume-eyelash-extensions",
-        price: 399,
         category: "Lashes",
         name: "Volume Full Set Lashes ",
         description:
@@ -2436,7 +2434,6 @@ const coreServices: Service[] = [
         },
       {
         id: "eyelash-removal",
-        price: 199,
         category: "Lashes",
         name: "Professional Eyelash Removal ",
         description:
