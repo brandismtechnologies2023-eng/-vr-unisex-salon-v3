@@ -53,13 +53,17 @@ interface BeholdFeed {
 // free plan's 1,200.
 const BEHOLD_REVALIDATE = 2 * 60 * 60;
 
+// The salon's Behold feed. It is a public read-only URL (Behold expects feed
+// URLs to be fetched from browsers), so it is safe to ship as the default;
+// BEHOLD_FEED_URL can still point somewhere else.
+const DEFAULT_BEHOLD_FEED_URL = "https://feeds.behold.so/lTrDiEeWgKQZ6Hn6nQyX";
+
 // Behold (behold.so) JSON feed: Behold's own Meta app talks to Instagram and
 // we only read the public feed URL, so no token of ours is involved. Both
 // getInstagramPosts and getInstagramProfile call this; Next dedupes the
 // identical fetch, so it costs one request per revalidation.
 async function getBeholdFeed(): Promise<BeholdFeed | null> {
-  const feedUrl = process.env.BEHOLD_FEED_URL;
-  if (!feedUrl) return null;
+  const feedUrl = process.env.BEHOLD_FEED_URL || DEFAULT_BEHOLD_FEED_URL;
 
   try {
     const res = await fetch(feedUrl, { next: { revalidate: BEHOLD_REVALIDATE } });
