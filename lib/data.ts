@@ -3322,6 +3322,13 @@ export const team: TeamMember[] = [
     bio: "Driven by her passion for beauty and wellness, Priyanka refined her expertise through professional training with internationally recognised beauty brands in Dubai. Known for her warm personality and personalised approach, she creates relaxing beauty experiences that leave every client feeling confident and beautifully cared for.",
     image: "/images/our-team/team3.webp",
   },
+  {
+    id: "4",
+    name: "Pramod",
+    role: "Stylist",
+    bio: "",
+    image: "/images/our-team/team4.webp",
+  },
 ];
 
 // Real reviews, manually curated from the salon's Google Business Profile
