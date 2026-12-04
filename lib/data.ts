@@ -791,66 +791,103 @@ const coreServices: Service[] = [
       "Whether you're maintaining your everyday style or preparing for an important occasion, our comprehensive men's grooming services are designed to help you look sharp, feel confident, and leave a lasting impression.",
     treatments: [
       {
-        id: "classic-haircut",
-        price: 149,
+        id: "haircut-styling",
         category: "Grooming",
-        name: "Hair Styling",
+        name: "Haircut & Styling",
         description:
-          "A great hairstyle starts with a precise cut and professional styling. Whether you prefer a classic business look or a modern hairstyle, our stylists create clean, well-balanced cuts that are easy to maintain.",
+          "Refresh your look with precision haircuts and professional styling tailored to your personality and preferences.",
+        featuresLabel: "Includes",
+        features: [
+          "Haircut, Wash & Style",
+          "Hair Wash, Dry & Style",
+        ],
+        featurePrices: {
+          "Haircut, Wash & Style": 149,
+          "Hair Wash, Dry & Style": 49,
+        },
       },
       {
-        id: "fade-haircut",
-        price: 149,
-        category: "Grooming",
-        name: "Fade Haircut",
-        description:
-          "Focuses on seamless blending from skin or short lengths to fuller hair on top. Best for men who like a modern, stylish appearance with clean transitions. Our stylists ensure smooth gradients, sharp edges and symmetry for a premium finish.",
-      },
-      {
-        id: "taper-cut",
-        price: 79,
-        priceFrom: true,
+        id: "beard-grooming",
         category: "Grooming",
         name: "Beard Grooming",
         description:
-          "From perfectly shaped beards to clean shaves, we help define your facial features while maintaining a neat, well-groomed appearance.",
+          "Achieve a clean, well-defined look with professional beard shaving and trimming services.",
+        featuresLabel: "Includes",
+        features: [
+          "Beard Shave (Razor)",
+          "Beard Trim (Clipper Only)",
+        ],
+        featurePrices: {
+          "Beard Shave (Razor)": 79,
+          "Beard Trim (Clipper Only)": 99,
+        },
       },
       {
-        id: "modern-trendy-styles",
-        price: 149,
-        priceFrom: true,
+        id: "hair-beard-colour",
         category: "Grooming",
         name: "Hair & Beard Colour",
         description:
-          "Refresh your appearance with natural-looking colour that blends seamlessly while remaining gentle on your hair, beard, and skin.",
+          "Refresh your appearance with ammonia-free colouring for a natural-looking, refined finish.",
+        featuresLabel: "Includes",
+        features: [
+          "Ammonia-Free Hair Colour",
+          "Ammonia-Free Beard Colour",
+        ],
+        featurePrices: {
+          "Ammonia-Free Hair Colour": 199,
+          "Ammonia-Free Beard Colour": 149,
+        },
       },
       {
-        id: "hair-wash-blow-dry",
-        price: 179,
-        priceFrom: true,
+        id: "head-massage-hair-spa",
         category: "Grooming",
-        name: "Hair & Scalp Care",
+        name: "Head Massage & Hair Spa",
         description:
-          "Healthy hair starts with a healthy scalp. Our nourishing treatments help reduce dryness, improve scalp health, relieve tension, and leave you feeling refreshed.",
+          "Unwind with relaxing head massages and rejuvenating hair spa treatments designed to refresh your hair and scalp.",
+        featuresLabel: "Includes",
+        features: [
+          "Head Massage with Wash",
+          "Japanese Hair Spa (Men)",
+        ],
+        featurePrices: {
+          "Head Massage with Wash": 179,
+          "Japanese Hair Spa (Men)": 299,
         },
-        {
-        id: "hand-foot-care",
-        price: 149,
-        priceFrom: true,
+      },
+      {
+        id: "mens-manicure-pedicure",
         category: "Grooming",
-        name: "Hand & Foot Care ",
+        name: "Men's Manicure & Pedicure",
         description:
-          "Well-groomed hands and feet complete your overall appearance. Our treatments help maintain clean, healthy nails while providing a relaxing self-care experience.",
+          "Keep your hands and feet well-groomed with professional nail care and relaxing spa treatments.",
+        featuresLabel: "Includes",
+        features: [
+          "Spa Manicure",
+          "Spa Pedicure",
+          "Spa Manicure/Pedicure + 15-Min Foot Massage",
+        ],
+        featurePrices: {
+          "Spa Manicure": 149,
+          "Spa Pedicure": 179,
+          "Spa Manicure/Pedicure + 15-Min Foot Massage": 299,
         },
-        {
+      },
+      {
         id: "mens-waxing",
-        price: 39,
-        priceFrom: true,
         category: "Grooming",
         name: "Men's Waxing",
         description:
-          "Professional waxing services designed for men who prefer a cleaner, more refined appearance with long-lasting results.",
+          "Maintain a clean and polished appearance with precise and professional facial hair removal.",
+        featuresLabel: "Includes",
+        features: [
+          "Ear Waxing",
+          "Nose Waxing",
+        ],
+        featurePrices: {
+          "Ear Waxing": 49,
+          "Nose Waxing": 39,
         },
+      },
     ],
     expert: {
       title: "The Expert Behind Your Nail Care",
@@ -1009,78 +1046,90 @@ const coreServices: Service[] = [
       "Not every hair concern needs the same solution. Explore our professional treatments to discover what works best for your hair.",
     treatments: [
       {
-        id: "anti-frizz-treatment",
-        price: 399,
-        priceFrom: true,
+        id: "hair-wash-blow-dry",
         category: "Treatment",
-        name: "Keratin Treatment",
-        // tagline: "For Hair That Refuses to Behave",
+        name: "Hair Wash & Blow-Dry",
         description:
-          "Perfect for reducing frizz, improving manageability, and leaving your hair smoother, shinier, and easier to style without sacrificing natural movement.",
+          "Refresh your hair with professional washing and blow-dry styling for a smooth, voluminous and polished finish.",
+        featuresLabel: "Includes",
+        features: [
+          "Hair Wash + Standard Blow-Dry",
+          "Blow-Dry + Curls (Short)",
+        ],
+        featurePrices: {
+          "Hair Wash + Standard Blow-Dry": 199,
+          "Blow-Dry + Curls (Short)": 249,
+        },
       },
       {
-        id: "keratin-treatment",
+        id: "hair-styling-ironing",
         category: "Treatment",
-        name: "GK Keratin",
-        // tagline: "Smooth Hair Without Losing Natural Movement",
+        name: "Hair Styling & Ironing",
         description:
-          "An advanced smoothing treatment designed to repair dry, damaged hair while improving softness, shine, and overall manageability.",
+          "From sleek straight hair to elegant curls and sophisticated updos, discover professional styling for everyday looks and special occasions.",
+        featuresLabel: "Includes",
+        features: [
+          "Straight Hair Ironing (Short)",
+          "Curl Hair Ironing (Short)",
+          "Special Updo",
+        ],
+        featurePrices: {
+          "Straight Hair Ironing (Short)": 299,
+          "Curl Hair Ironing (Short)": 299,
+          "Special Updo": 399,
+        },
       },
       {
-        id: "hair-smoothening",
-        price: 499,
-        priceFrom: true,
+        id: "hair-repair-strengthening",
         category: "Treatment",
-        name: "Brazilian Blowout",
-        // tagline: "For a Naturally Straight, Polished Look",
+        name: "Hair Repair & Strengthening",
         description:
-          "A premium smoothing treatment that controls frizz, enhances shine, and leaves your hair naturally smooth without making it feel flat.",
+          "Revitalise dry and damaged hair with advanced treatments designed to improve strength, softness and overall hair health.",
+        featuresLabel: "Includes",
+        features: [
+          "Olaplex Hair Strengthening",
+          "Premium Botox/Protein",
+        ],
+        featurePrices: {
+          "Olaplex Hair Strengthening": 299,
+          "Premium Botox/Protein": 449,
+        },
       },
       {
-        id: "hair-perming-curling",
-        price: 299,
-        priceFrom: true,
+        id: "hair-spa-head-massage",
         category: "Treatment",
-        name: "Ola plex Hair Therapy",
-        // tagline: "Permanent Curls That Actually Hold Shape",
+        name: "Hair Spa & Head Massage",
         description:
-          "Ideal for chemically treated or colour-damaged hair, Olaplex helps rebuild broken hair bonds, strengthening hair from within while reducing breakage.",
+          "Indulge in relaxing hair and scalp treatments that provide nourishment, restore moisture and promote relaxation.",
+        featuresLabel: "Includes",
+        features: [
+          "Hot Oil Head Massage (30 min, without wash)",
+          "Hair Spa (Short)",
+          "Japanese Hair Spa Treatment for Women",
+        ],
+        featurePrices: {
+          "Hot Oil Head Massage (30 min, without wash)": 279,
+          "Hair Spa (Short)": 279,
+          "Japanese Hair Spa Treatment for Women": 399,
+        },
       },
       {
-        id: "protein-hair-botox",
-        price: 279,
-        priceFrom: true,
+        id: "hair-smoothing-straightening",
         category: "Treatment",
-        name: "Hair Spa",
-        // tagline: "Repair First. Style Later.",
+        name: "Hair Smoothing & Straightening",
         description:
-          "Deep-conditioning therapy that replenishes moisture, restores softness, improves shine, and revitalises dry, tired-looking hair.",
-      },
-      {
-        id: "scalp-treatment",
-        category: "Treatment",
-        name: "Scalp Treatment",
-        // tagline: "Permanent Straight Hair With a Sleek Finish",
-        description:
-          "Healthy hair starts with a healthy scalp. Our scalp treatments help remove build-up, rebalance the scalp, and create an ideal foundation for stronger hair growth.",
-      },
-      {
-        id: "japanese-straightening",
-        price: 399,
-        priceFrom: true,
-        category: "Treatment",
-        name: "Japanese Straightening",
-        // tagline: "Permanent Straight Hair With a Sleek Finish",
-        description:
-          "For clients seeking permanently straighter, sleek hair with long-lasting smoothness and reduced daily styling time.",
-      },
-      {
-        id: "xtenso-smoothing",
-        category: "Treatment",
-        name: "Xtenso Smoothing",
-        // tagline: "Permanent Straight Hair With a Sleek Finish",
-        description:
-          "Achieve soft, naturally straight, and manageable hair while maintaining movement and reducing unwanted frizz.",
+          "Achieve smoother, shinier and more manageable hair with professional smoothing and straightening treatments.",
+        featuresLabel: "Includes",
+        features: [
+          "Keratin Treatment",
+          "Brazilian Blowout Keratin",
+          "Yoko Japanese Straightening/Rebonding",
+        ],
+        featurePrices: {
+          "Keratin Treatment": 399,
+          "Brazilian Blowout Keratin": 499,
+          "Yoko Japanese Straightening/Rebonding": 399,
+        },
       },
     ],
     secondaryTreatments: {
@@ -1933,72 +1982,56 @@ const coreServices: Service[] = [
       "Professional waxing removes unwanted hair from the root, leaving your skin smoother for longer while reducing the need for frequent shaving. ",
     treatments: [
       {
-        id: "full-body-wax",
-        price: 49,
-        priceFrom: true,
-        category: "Waxing",
-        name: "Facial Waxing ",
+        id: "full-body-waxing",
+        category: "Waxing & Threading",
+        name: "Full Body Waxing",
         description:
-          "Gently removes unwanted facial hair while helping your skin feel smooth and refreshed. ",
+          "Enjoy smooth, hair-free skin with professional full body waxing for a clean and long-lasting finish.",
+        featuresLabel: "Includes",
+        features: [
+          "Full Body Waxing (Bikini Excluded)",
+        ],
+        featurePrices: {
+          "Full Body Waxing (Bikini Excluded)": 399,
+        },
       },
       {
-        id: "half-leg-wax",
-        category: "Waxing",
-        name: "Arm Waxing ",
+        id: "full-face-waxing-threading",
+        category: "Waxing & Threading",
+        name: "Full Face Waxing & Threading",
         description:
-          "Professional waxing for beautifully smooth arms with longer-lasting results. ",
+          "Achieve smooth, clean and well-groomed facial skin with professional waxing and threading services.",
+        featuresLabel: "Includes",
+        features: [
+          "Full Face Waxing/Threading (Including Brows)",
+          "Full Face Waxing/Threading (Excluding Brows)",
+        ],
+        featurePrices: {
+          "Full Face Waxing/Threading (Including Brows)": 179,
+          "Full Face Waxing/Threading (Excluding Brows)": 149,
+        },
       },
       {
-        id: "full-leg-wax",
-        category: "Waxing",
-        name: "Underarm Waxing ",
+        id: "targeted-facial-hair-removal",
+        category: "Waxing & Threading",
+        name: "Targeted Facial Hair Removal",
         description:
-          "Enjoy cleaner, smoother underarms with professional hair removal that's quick, hygienic, and effective. ",
-      },
-      {
-        id: "half-arm-wax",
-        category: "Waxing",
-        name: "Leg Waxing ",
-        description:
-          "Choose full leg waxing for beautifully smooth skin that's ready for every occasion. ",
-      },
-      {
-        id: "full-arm-wax",
-        category: "Waxing",
-        name: "Back & Stomach Waxing ",
-        description:
-          "Professional waxing for women looking for clean, smooth skin across larger body areas. ",
-      },
-      {
-        id: "underarm-wax",
-        price: 399,
-        category: "Waxing",
-        name: "Full Body Waxing ",
-        description:
-          "A complete hair removal solution for women who want beautifully smooth skin from head to toe. ",
-      },
-      {
-        id: "eyebrow-threading",
-        price: 49,
-        priceFrom: true,
-        category: "Threading",
-        name: "Ladies Threading Services ",
-        description:
-          "Threading is one of the most precise methods of facial hair removal, making it ideal for shaping eyebrows and removing fine facial hair while being gentle on sensitive skin. ",
-      },
-      {
-        id: "upper-lip-threading",
-        category: "Threading",
-        name: "Ladies Bleach Services ",
-        description:
-          "Bleach treatments help reduce the visibility of facial and body hair while creating a brighter, more even complexion without removing the hair. ",
-      },
-      {
-        id: "forehead-threading",
-        category: "Threading",
-        name: "Body Bleach ",
-        description:
-          "Perfect for women looking for a brighter, more even appearance across different body areas. ",
+          "Remove unwanted facial hair with precise hair removal services for a neat, smooth and refined appearance.",
+        featuresLabel: "Includes",
+        features: [
+          "Eyebrow Waxing/Threading",
+          "Upper/Lower Chin",
+          "Side Face",
+          "Forehead",
+          "Upper Lip",
+        ],
+        featurePrices: {
+          "Eyebrow Waxing/Threading": 59,
+          "Upper/Lower Chin": 49,
+          "Side Face": 49,
+          "Forehead": 49,
+          "Upper Lip": 49,
+        },
       },
     ],
     comparison: {
@@ -2392,53 +2425,44 @@ const coreServices: Service[] = [
       {
         id: "classic-eyelash-extensions",
         category: "Lashes",
-        name: "Classic Full Set Lashes ",
+        name: "Classic Eyelash Extensions",
         description:
-          "Classic lashes enhance your natural lashes by adding length and gentle fullness while maintaining an elegant, everyday appearance.",
-        featuresLabel: "Perfect For ",
-        features: ["First-time lash clients  ", "Natural enhancement  ", "Everyday beauty  ", "Office professionals  ",],
+          "Enhance your natural lashes with added length and definition for a soft, elegant everyday look.",
+        featuresLabel: "Includes",
+        features: [
+          "Classic Full Set Lashes",
+          "Classic Lash Refill",
+        ],
+        featurePrices: {
+          "Classic Full Set Lashes": 349,
+          "Classic Lash Refill": 249,
+        },
       },
       {
         id: "volume-eyelash-extensions",
         category: "Lashes",
-        name: "Volume Full Set Lashes ",
+        name: "Volume Eyelash Extensions",
         description:
-          "Volume lashes create a fuller, fluffier appearance for clients who love beautifully defined eyes and a more glamorous finish. ",
-        featuresLabel: "Perfect For ",
+          "Achieve fuller, thicker and more dramatic lashes with professional volume eyelash extensions.",
+        featuresLabel: "Includes",
         features: [
-          "Fuller lashes",
-          "Evening events  ",
-          "Weddings  ",
-          "Glamorous everyday style  ",
+          "Volume Full Set Lashes",
+          "Volume Lash Refill",
         ],
+        featurePrices: {
+          "Volume Full Set Lashes": 399,
+          "Volume Lash Refill": 299,
         },
-      {
-        id: "hybrid-eyelash-extensions",
-        category: "Lashes",
-        name: "Lash Refills ",
-        description:
-          "Beautiful lashes require regular maintenance. Our refill services help replace naturally shed extensions, keeping your lashes looking full and perfectly balanced. ",
-        featuresLabel: "Available Options ",
-        features: [
-          "Classic Lash Refill  ",
-          "Volume Lash Refill  ",
-        ],
-        featurePrices: { "Classic Lash Refill": 249, "Volume Lash Refill": 299 },
       },
       {
-        id: "eyelash-refill",
+        id: "eyelash-extension-removal",
         category: "Lashes",
-        name: "Weekly Lashes ",
+        name: "Eyelash Extension Removal",
         description:
-          "Need stunning lashes for a wedding, celebration, holiday, or special event? Weekly lashes provide a temporary enhancement that's lightweight, comfortable, and easy to remove. ",
-        },
-      {
-        id: "eyelash-removal",
-        category: "Lashes",
-        name: "Professional Eyelash Removal ",
-        description:
-          "When you're ready for a fresh start, our specialists safely remove existing lash extensions using professional techniques that help protect your natural lashes. ",
-        },
+          "Gently remove existing eyelash extensions with professional care to help protect your natural lashes.",
+        price: 199,
+        priceInBody: true,
+      },
     ],
     comparison: {
       title: "Which Lash Service Is Right for You?",

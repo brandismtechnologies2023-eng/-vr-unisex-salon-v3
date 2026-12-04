@@ -14,6 +14,8 @@ export interface ServiceTreatment {
   // services, or prices that depend on hair length.
   price?: number;
   priceFrom?: boolean;
+  // Show the card price under the description instead of beside the name.
+  priceInBody?: boolean;
   // Optional: some treatments are described by prose and an outcome alone,
   // with no bullet list.
   features?: string[];

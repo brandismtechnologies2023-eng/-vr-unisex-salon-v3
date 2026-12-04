@@ -19,8 +19,10 @@ export default function TreatmentCard({ treatment }: TreatmentCardProps) {
 
   // Only a card's own price goes beside its name; cards that price each
   // listed service show those prices alone, with no total.
-  const headerPrice = treatment.price;
-  const headerFrom = !!treatment.priceFrom;
+  const cardPrice = treatment.price;
+  const priceFrom = !!treatment.priceFrom;
+  const headerPrice = treatment.priceInBody ? undefined : cardPrice;
+  const headerFrom = priceFrom;
 
   return (
     <div className="flex flex-col rounded-2xl border border-zinc-100 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
@@ -48,6 +50,17 @@ export default function TreatmentCard({ treatment }: TreatmentCardProps) {
       <p className="mt-4 text-sm leading-relaxed text-zinc-600">
         {treatment.description}
       </p>
+
+      {treatment.priceInBody && cardPrice != null && (
+        <p className="mt-4 text-lg font-semibold text-secondary">
+          {priceFrom && (
+            <span className="mr-1.5 text-xs font-medium uppercase tracking-wider text-zinc-500">
+              {content.priceFromLabel}
+            </span>
+          )}
+          {formatPrice(cardPrice)}
+        </p>
+      )}
 
       {treatment.features && treatment.features.length > 0 && (
         <>
