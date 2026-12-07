@@ -27,6 +27,7 @@ import {
 import examplePhoneNumbers from "libphonenumber-js/examples.mobile.json";
 import Button from "@/components/shared/Button";
 import { services, siteContent } from "@/lib/data";
+import { trackAppointmentScheduled, trackLeadCreated } from "@/lib/openai-pixel";
 
 const content = siteContent.appointmentForm;
 
@@ -171,6 +172,9 @@ export default function AppointmentForm() {
         }),
       });
       if (!res.ok) throw new Error("Request failed");
+      // The booking request is both a new lead and a requested appointment.
+      trackLeadCreated();
+      trackAppointmentScheduled();
       setStatus("success");
       reset();
       setCountry("AE");
