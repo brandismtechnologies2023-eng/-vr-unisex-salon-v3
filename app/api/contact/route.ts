@@ -17,10 +17,64 @@ function splitEmails(value: string): string[] {
     .filter(Boolean);
 }
 
-function thankYouEmailHtml(name: string, service: string | undefined, contact: BranchFields & { phone: string; email: string }) {
+// Form values go into an HTML email sent from the salon's address, so they
+// must never be able to add markup of their own.
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+// "2026-12-09" (the date input's value) -> "Wednesday, 9 December 2026".
+// Anything else is shown as it was sent.
+function formatPreferredDate(date: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return date;
+  const d = new Date(`${date}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return date;
+  return d.toLocaleDateString("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+interface RequestDetails {
+  service?: string;
+  date?: string;
+  time?: string;
+}
+
+function thankYouEmailHtml(name: string, details: RequestDetails, contact: BranchFields & { phone: string; email: string }) {
+  const service = details.service && escapeHtml(details.service);
   const body = service
     ? thankYouContent.bodyWithService(service)
     : thankYouContent.bodyGeneric;
+  const rows = [
+    details.service && [thankYouContent.serviceLabel, details.service],
+    details.date && [thankYouContent.dateLabel, formatPreferredDate(details.date)],
+    details.time && [thankYouContent.timeLabel, details.time],
+  ].filter((row): row is [string, string] => Array.isArray(row));
+  const detailsBox = rows.length
+    ? `
+          <div style="margin:0 0 20px;padding:16px 18px;background-color:#faf5f3;border:1px solid #ecd7d0;border-radius:12px;">
+            <p style="margin:0 0 10px;font-size:13px;font-weight:bold;letter-spacing:0.5px;text-transform:uppercase;color:#b29da0;">
+              ${thankYouContent.detailsHeading}
+            </p>
+            <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;font-size:15px;line-height:1.6;color:#272939;">
+              ${rows
+                .map(
+                  ([label, value]) =>
+                    `<tr><td style="padding:2px 12px 2px 0;color:#71717a;white-space:nowrap;vertical-align:top;">${label}</td><td style="padding:2px 0;font-weight:bold;">${escapeHtml(value)}</td></tr>`
+                )
+                .join("")}
+            </table>
+          </div>`
+    : "";
   const branches = branchAddresses(contact);
   const addressLines = branches
     .map((b) => `<p style="margin:4px 0 0;font-size:12px;color:#b29da0;">${branches.length > 1 && b.label ? `${b.label}: ` : ""}${b.address}</p>`)
@@ -37,11 +91,11 @@ function thankYouEmailHtml(name: string, service: string | undefined, contact: B
             ${thankYouContent.heading}
           </h1>
           <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#272939;">
-            ${thankYouContent.greeting(name)}
+            ${thankYouContent.greeting(escapeHtml(name))}
           </p>
           <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#3f3f46;">
             ${body}
-          </p>
+          </p>${detailsBox}
           <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:#3f3f46;">
             ${thankYouContent.closing}
           </p>
@@ -107,7 +161,9 @@ export async function POST(request: Request) {
   ]);
 
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
-  const toEmail = process.env.CONTACT_TO_EMAIL || emailSettings.toEmail || contact.email;
+  // The admin panel's "Email Notifications" setting decides where enquiries
+  // go; the CONTACT_TO_EMAIL env var is only a fallback when it is blank.
+  const toEmail = emailSettings.toEmail || process.env.CONTACT_TO_EMAIL || contact.email;
   const fromName = emailSettings.fromName || siteConfig.name;
   const ccEmails = splitEmails(emailSettings.ccEmails);
   const bccEmails = splitEmails(emailSettings.bccEmails);
@@ -162,7 +218,7 @@ export async function POST(request: Request) {
     `Email: ${email}`,
     `Phone: ${phone}`,
     service && `Service: ${service}`,
-    date && `Preferred date: ${date}`,
+    date && `Preferred date: ${formatPreferredDate(date)}`,
     time && `Preferred time: ${time}`,
     message && `\n${message}`,
   ].filter(Boolean);
@@ -197,7 +253,7 @@ export async function POST(request: Request) {
       subject: service
         ? thankYouContent.subjectWithService(service)
         : thankYouContent.subjectGeneric,
-      html: thankYouEmailHtml(name, service, contact),
+      html: thankYouEmailHtml(name, { service, date, time }, contact),
       attachments: [
         {
           filename: "logo.webp",

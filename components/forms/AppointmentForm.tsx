@@ -301,11 +301,16 @@ export default function AppointmentForm() {
             <option value="" disabled>
               {content.serviceSelectPlaceholder}
             </option>
-            {services.map((service) => (
-              <option key={service.slug} value={service.title}>
-                {service.title}
-              </option>
-            ))}
+            {services.map((service) => {
+              // Page titles end in "in Dubai" for search; the form (and the
+              // emails it sends) just names the service.
+              const label = service.title.replace(/\s+in Dubai\s*$/i, "").trim();
+              return (
+                <option key={service.slug} value={label}>
+                  {label}
+                </option>
+              );
+            })}
           </select>
           <ChevronDown className={chevronClass} />
         </div>

@@ -3944,7 +3944,7 @@ export const siteContent = {
   // "from" an address other than the authenticated SMTP_USER account — most
   // providers reject or flag mismatched From addresses.
   emailSettings: {
-    toEmail: "info@vrunisexsalon.com",
+    toEmail: "vrsalondxb@gmail.com",
     fromName: "VR Unisex Salon",
     fromEmail: "",
     replyToEmail: "",
@@ -4088,6 +4088,10 @@ export const siteContent = {
     closing:
       "If you need anything in the meantime, feel free to call or WhatsApp us — we're always happy to help.",
     signature: "Warm regards,<br />The VR Unisex Salon Team",
+    detailsHeading: "Your appointment request",
+    serviceLabel: "Service",
+    dateLabel: "Preferred date",
+    timeLabel: "Preferred time",
   },
 
   servicesPage: {
