@@ -2,7 +2,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import GlobalBreadcrumb from "@/components/layout/GlobalBreadcrumb";
 import ScrollToTop from "@/components/shared/ScrollToTop";
-import WhatsAppClickTracker from "@/components/shared/WhatsAppClickTracker";
+import ContactClickTracker from "@/components/shared/ContactClickTracker";
 
 // Chrome for the public-facing site. The admin panel deliberately sits
 // outside this group so it doesn't inherit the navbar/footer.
@@ -18,7 +18,7 @@ export default function PublicLayout({
       <main className="flex-1">{children}</main>
       <Footer />
       <ScrollToTop />
-      <WhatsAppClickTracker />
+      <ContactClickTracker />
     </>
   );
 }

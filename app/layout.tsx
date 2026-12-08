@@ -4,6 +4,7 @@ import "./globals.css";
 import { siteConfig } from "@/lib/site-config";
 import { getSeoSettings } from "@/lib/content/seo-settings";
 import { getSetting } from "@/lib/content/settings";
+import { OPENAI_PIXEL_ID } from "@/lib/openai-pixel";
 
 // Only the weights the UI actually uses — 300/800 were loaded but never
 // applied, costing two extra render-blocking font files.
@@ -15,7 +16,6 @@ const poppins = Poppins({
 });
 
 const GTM_ID = "GTM-NCM5VKP7";
-const OPENAI_PIXEL_ID = "NAPxKbKzoH6APwXQ73PoTx";
 
 // Dynamic so the admin panel's "Search engine visibility" toggle takes effect
 // without a redeploy. Applies to every page unless a page overrides it.
