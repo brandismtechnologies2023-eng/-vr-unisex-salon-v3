@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { Play, Volume2, VolumeX } from "lucide-react";
 
 const PLAYER_ORIGIN = "https://www.youtube-nocookie.com";
 
@@ -17,8 +17,9 @@ interface AutoplayYouTubeProps {
 }
 
 // A muted YouTube embed that starts on its own (browsers only allow autoplay
-// without sound) and loops, with our own play/pause and sound buttons in
-// place of YouTube's controls. Loads lazily, so it starts when scrolled near.
+// without sound) and loops. Tapping the video plays/pauses it, and one sound
+// button replaces YouTube's controls. Loads lazily, so it starts when
+// scrolled near.
 //
 // It talks to the player over postMessage (enablejsapi=1) without loading
 // YouTube's IFrame API script: the page announces itself with "listening"
@@ -134,22 +135,22 @@ export default function AutoplayYouTube({ videoId, title, className = "" }: Auto
         referrerPolicy="strict-origin-when-cross-origin"
         className="absolute inset-0 h-full w-full border-0"
       />
-      {/* Layer over the player: keeps YouTube's own hover controls from
-          appearing, and makes a tap anywhere on the video play/pause it. */}
-      <button
-        type="button"
-        onClick={togglePlay}
-        tabIndex={-1}
-        aria-hidden
-        className="absolute inset-0 cursor-pointer"
-      />
+      {/* Layer over the player: keeps YouTube's hover controls from
+          appearing, and makes a tap anywhere on the video play/pause it.
+          YouTube itself shows the big play icon in the middle when paused. */}
       <button
         type="button"
         onClick={togglePlay}
         aria-label={playing ? "Pause video" : "Play video"}
-        className={`${controlClass} left-3`}
+        className="absolute inset-0 flex cursor-pointer items-center justify-center rounded-[inherit] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-white/70"
       >
-        {playing ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 translate-x-px" />}
+        {/* YouTube doesn't always draw its own play icon when paused this
+            way, so show one in the same spot, sized to cover it if it does. */}
+        {!playing && (
+          <span className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm">
+            <Play className="h-8 w-8 translate-x-0.5 fill-white" />
+          </span>
+        )}
       </button>
       <button
         type="button"

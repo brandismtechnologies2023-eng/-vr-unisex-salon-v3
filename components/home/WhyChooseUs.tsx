@@ -28,10 +28,14 @@ export default async function WhyChooseUs() {
         <SectionHeading title={content.title} subtitle={content.subtitle} />
 
         {/* With the video, its column is only as wide as the video and the
-            cards take the rest; the photo keeps the original half/half. */}
+            cards take the rest, the pair kept to a centred 5xl width so wide
+            screens get even side margins instead of stretched cards; the
+            photo keeps the original half/half. */}
         <div
           className={`grid grid-cols-1 gap-8 ${
-            videoId ? "lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-10" : "lg:grid-cols-2"
+            videoId
+              ? "mx-auto max-w-5xl lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-10"
+              : "lg:grid-cols-2"
           }`}
         >
           {videoId ? (
