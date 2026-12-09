@@ -148,6 +148,21 @@ const coreServices: Service[] = [
           "Callus Treatment",
         ],
       },
+      {
+        id: "couples-manicure-pedicure",
+        category: "Nail Care",
+        name: "Couples Manicure & Pedicure",
+        description:
+          "Enjoy a relaxing nail care experience together. From professional manicures to rejuvenating pedicures, our expert team ensures you both leave feeling refreshed, pampered and perfectly groomed.",
+        featuresLabel: "Includes",
+        features: ["Couples Pedicure", "Couples Manicure & Pedicure"],
+        featurePrices: {
+          "Couples Pedicure": 229,
+          "Couples Manicure & Pedicure": 429,
+        },
+        offerText: "Contact us to discover our latest exclusive offers.",
+        offerCtaLabel: "Unlock the Best Offer",
+      },
     ],
     highlightGroup: {
       title: "More Than Just Beautiful Nails",
@@ -3682,6 +3697,8 @@ export const siteContent = {
     // Shared by ServiceCard and TreatmentCard — identical wording either way.
     serviceWhatsappMessage: (shortName: string, serviceName: string) =>
       `Hi ${shortName}! I saw the ${serviceName} service on your website and would like to book it. Could you please share your available slots?`,
+    offerWhatsappMessage: (shortName: string, serviceName: string) =>
+      `Hi ${shortName}! I saw ${serviceName} on your website. Could you please share your latest exclusive offers for it?`,
   },
 
   hero: {

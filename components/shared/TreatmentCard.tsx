@@ -1,4 +1,4 @@
-import { Check, Info, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Gift, Info, Sparkles } from "lucide-react";
 import Button from "@/components/shared/Button";
 import { WhatsAppIcon } from "@/components/shared/SocialIcons";
 import { siteContent } from "@/lib/data";
@@ -119,6 +119,26 @@ export default function TreatmentCard({ treatment }: TreatmentCardProps) {
             {treatment.note}
           </span>
         </p>
+      )}
+
+      {treatment.offerText && (
+        <div className="mt-5 rounded-xl border border-dashed border-third/50 bg-primary/20 p-4 text-sm">
+          <p className="flex gap-2 text-zinc-700">
+            <Gift className="mt-0.5 h-4 w-4 shrink-0 text-third" />
+            <span>{treatment.offerText}</span>
+          </p>
+          {treatment.offerCtaLabel && (
+            <a
+              href={whatsappLink(common.offerWhatsappMessage(siteConfig.shortName, treatment.name))}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 ml-6 inline-flex items-center gap-1.5 font-semibold text-secondary underline-offset-4 hover:underline"
+            >
+              {treatment.offerCtaLabel}
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          )}
+        </div>
       )}
 
       {/* mt-auto pins the CTA to the bottom so cards of differing text

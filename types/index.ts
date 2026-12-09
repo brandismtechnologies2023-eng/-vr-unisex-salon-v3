@@ -16,6 +16,10 @@ export interface ServiceTreatment {
   priceFrom?: boolean;
   // Show the card price under the description instead of beside the name.
   priceInBody?: boolean;
+  // Optional offer box above the Book button: a line of text and a link
+  // that opens WhatsApp asking about offers on this treatment.
+  offerText?: string;
+  offerCtaLabel?: string;
   // Optional: some treatments are described by prose and an outcome alone,
   // with no bullet list.
   features?: string[];
