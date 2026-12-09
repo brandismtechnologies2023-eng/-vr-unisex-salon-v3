@@ -3697,6 +3697,10 @@ export const siteContent = {
     subtitle:
       "Every visit to VR Unisex Salon is built around one promise-to deliver an experience that's as exceptional as the results.",
     imageAlt: "Nail art and a relaxing facial treatment at VR Unisex Salon",
+    // YouTube link (Shorts, watch or youtu.be) shown in place of the photo;
+    // leave blank to show the photo again.
+    videoUrl: "https://www.youtube.com/shorts/r_LZhEyaBAY",
+    videoTitle: "VR Unisex Salon | A Luxury Salon Experience at The Canvas Hotel, Dubai",
     features: [
       {
         icon: "Globe2",
