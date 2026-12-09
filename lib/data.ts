@@ -2319,6 +2319,26 @@ const coreServices: Service[] = [
         description: "Planning a birthday surprise, anniversary, engagement, honeymoon, or pre-wedding pampering session? We'll help create a customised salon experience for your special occasion. ",
       },
     ],
+    treatmentsTitle: "Exclusive Couples Offers",
+    treatmentsSubtitle:
+      "Enjoy special offers on relaxing couples salon experiences, thoughtfully designed for shared pampering, quality time, and a little indulgence together.",
+    treatments: [
+      {
+        id: "pamper-together",
+        category: "Couples",
+        name: "Pamper Together",
+        description:
+          "Take a little time out for each other. Enjoy a relaxing couples manicure and pedicure experience in a luxurious salon setting. Whether it's a special occasion or simply a moment to unwind together, make it time well spent.",
+        featuresLabel: "Includes",
+        features: ["Couples Pedicure", "Couples Manicure & Pedicure"],
+        featurePrices: {
+          "Couples Pedicure": 229,
+          "Couples Manicure & Pedicure": 429,
+        },
+        offerText: "Discover our latest offers for couples.",
+        offerCtaLabel: "Unlock the Best Offer",
+      },
+    ],
     reviews: [
       {
         id: "cs-r1",
