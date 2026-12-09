@@ -279,9 +279,13 @@ export default function ServiceDetail({ service, phone, instagramFeed }: Service
             </div>
           )}
 
+          {/* A single card is centred at a readable width instead of
+              sitting alone in the first column of the grid. */}
           <div
-            className={`mx-auto grid grid-cols-1 gap-6 sm:grid-cols-2 ${
-              service.treatmentColumns === 2 ? "max-w-5xl" : "lg:grid-cols-3"
+            className={`mx-auto grid grid-cols-1 gap-6 ${
+              visibleTreatments.length === 1
+                ? "max-w-xl"
+                : `sm:grid-cols-2 ${service.treatmentColumns === 2 ? "max-w-5xl" : "lg:grid-cols-3"}`
             }`}
           >
             {visibleTreatments.map((treatment) => (
