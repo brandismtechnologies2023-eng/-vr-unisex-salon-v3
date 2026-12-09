@@ -175,6 +175,11 @@ export default function AppointmentForm() {
       // The booking request is both a new lead and a requested appointment.
       trackLeadCreated();
       trackAppointmentScheduled();
+      // Google Tag Manager conversion — only reached once the server has
+      // confirmed the booking (a failed request throws above).
+      const w = window as unknown as { dataLayer?: unknown[] };
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({ event: "appointment_form_success" });
       setStatus("success");
       reset();
       setCountry("AE");
