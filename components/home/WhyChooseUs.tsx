@@ -27,14 +27,22 @@ export default async function WhyChooseUs() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading title={content.title} subtitle={content.subtitle} />
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        {/* With the video, its column is only as wide as the video and the
+            cards take the rest; the photo keeps the original half/half. */}
+        <div
+          className={`grid grid-cols-1 gap-8 ${
+            videoId ? "lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-10" : "lg:grid-cols-2"
+          }`}
+        >
           {videoId ? (
-            // Vertical (9:16) Short, centred beside the feature cards.
-            <div className="flex items-center justify-center">
+            // Vertical (9:16) Short. Its height is capped to the screen
+            // height minus the sticky navbar, so the whole video fits in
+            // view on laptops; the width follows from the 9:16 shape.
+            <div className="flex justify-center">
               <AutoplayYouTube
                 videoId={videoId}
                 title={content.videoTitle || content.title}
-                className="aspect-9/16 w-full max-w-[340px] rounded-3xl shadow-xl"
+                className="aspect-9/16 h-[min(604px,calc(100svh-8rem))] max-w-full shrink-0 rounded-3xl shadow-xl"
               />
             </div>
           ) : (
