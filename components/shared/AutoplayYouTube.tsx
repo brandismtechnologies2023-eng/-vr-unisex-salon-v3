@@ -1,9 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Volume2, VolumeX } from "lucide-react";
+import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 
 const PLAYER_ORIGIN = "https://www.youtube-nocookie.com";
+
+// YouTube player states reported over postMessage.
+const ENDED = 0;
+const PLAYING = 1;
+const PAUSED = 2;
 
 interface AutoplayYouTubeProps {
   videoId: string;
@@ -11,25 +16,25 @@ interface AutoplayYouTubeProps {
   className?: string;
 }
 
-// A muted, looping YouTube embed that starts on its own (browsers only allow
-// autoplay without sound) with a single sound on/off button and no other
-// player controls. Loads lazily, so it starts when scrolled near.
+// A muted YouTube embed that starts on its own (browsers only allow autoplay
+// without sound) and loops, with our own play/pause and sound buttons in
+// place of YouTube's controls. Loads lazily, so it starts when scrolled near.
 //
 // It talks to the player over postMessage (enablejsapi=1) without loading
 // YouTube's IFrame API script: the page announces itself with "listening"
 // until the player answers, after which the player accepts commands and
-// reports its state.
+// reports its state. Looping is done here on "ended" rather than with
+// YouTube's loop/playlist parameters, which add previous/next arrows.
 export default function AutoplayYouTube({ videoId, title, className = "" }: AutoplayYouTubeProps) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const connected = useRef(false);
   const captionsOff = useRef(false);
   const [muted, setMuted] = useState(true);
+  const [playing, setPlaying] = useState(true);
 
   const params = new URLSearchParams({
     autoplay: "1",
     mute: "1",
-    loop: "1",
-    playlist: videoId, // required for loop to work on a single video
     controls: "0",
     playsinline: "1",
     rel: "0",
@@ -66,16 +71,26 @@ export default function AutoplayYouTube({ videoId, title, className = "" }: Auto
       if (!data) return;
       connected.current = true;
       if (data.event === "onReady") hideCaptions();
-      // Captions load when playback starts, so repeat once it is playing.
-      if (data.info?.playerState === 1 && !captionsOff.current) {
-        captionsOff.current = true;
-        hideCaptions();
-        setTimeout(hideCaptions, 1500);
+
+      const state = data.info?.playerState;
+      if (state === PLAYING) {
+        setPlaying(true);
+        // Captions load when playback starts, so switch them off again.
+        if (!captionsOff.current) {
+          captionsOff.current = true;
+          hideCaptions();
+          setTimeout(hideCaptions, 1500);
+        }
+      } else if (state === PAUSED) {
+        setPlaying(false);
+      } else if (state === ENDED) {
+        command("seekTo", [0, true]);
+        command("playVideo");
       }
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [hideCaptions]);
+  }, [command, hideCaptions]);
 
   // Announce ourselves until the player answers (up to ~15s).
   const onFrameLoad = () => {
@@ -88,15 +103,24 @@ export default function AutoplayYouTube({ videoId, title, className = "" }: Auto
     }, 250);
   };
 
+  const togglePlay = () => {
+    command(playing ? "pauseVideo" : "playVideo");
+    setPlaying(!playing);
+  };
+
   const toggleSound = () => {
     if (muted) {
       command("unMute");
       command("playVideo");
+      setPlaying(true);
     } else {
       command("mute");
     }
     setMuted(!muted);
   };
+
+  const controlClass =
+    "absolute bottom-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/75";
 
   return (
     <div className={`relative overflow-hidden bg-secondary ${className}`}>
@@ -110,16 +134,29 @@ export default function AutoplayYouTube({ videoId, title, className = "" }: Auto
         referrerPolicy="strict-origin-when-cross-origin"
         className="absolute inset-0 h-full w-full border-0"
       />
-      {/* Transparent layer over the player: keeps YouTube's own hover
-          controls (pause, next, title bar) from appearing, so the sound
-          button below is the only control. */}
-      <div className="absolute inset-0" aria-hidden />
+      {/* Layer over the player: keeps YouTube's own hover controls from
+          appearing, and makes a tap anywhere on the video play/pause it. */}
+      <button
+        type="button"
+        onClick={togglePlay}
+        tabIndex={-1}
+        aria-hidden
+        className="absolute inset-0 cursor-pointer"
+      />
+      <button
+        type="button"
+        onClick={togglePlay}
+        aria-label={playing ? "Pause video" : "Play video"}
+        className={`${controlClass} left-3`}
+      >
+        {playing ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 translate-x-px" />}
+      </button>
       <button
         type="button"
         onClick={toggleSound}
         aria-label={muted ? "Turn sound on" : "Turn sound off"}
         aria-pressed={!muted}
-        className="absolute right-3 bottom-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/75"
+        className={`${controlClass} right-3`}
       >
         {muted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
       </button>
