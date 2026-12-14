@@ -12,6 +12,9 @@
   --color-secondary: #272939;
   --color-third: #b29da0;
   --font-sans: var(--font-poppins);
+  /* 1100px, the ladies' hair landing page's desktop breakpoint ("wide:").
+     A theme breakpoint, unlike min-[1100px]:, sorts after md: so it wins. */
+  --breakpoint-wide: 68.75rem;
 }
 
 /* Guards against any stray sub-pixel overflow (carousels, images, etc.)

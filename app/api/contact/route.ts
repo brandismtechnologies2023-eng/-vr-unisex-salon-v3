@@ -113,18 +113,31 @@ function thankYouEmailHtml(name: string, details: RequestDetails, contact: Branc
   `;
 }
 
+// Where a request came from. The ladies' hair ad landing page asks for no
+// email (name, phone, service, optional date) and sends ad attribution.
+const LANDING_SOURCE = "ladies-hair-landing";
+const ATTRIBUTION_KEYS = [
+  "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id",
+  "gclid", "gbraid", "wbraid", "fbclid", "msclkid", "ttclid",
+];
+
 // Mirrors the appointment form. Service/date/time are optional so a plain
-// enquiry (name, email, phone, message) still validates.
-const contactSchema = z.object({
-  name: z.string().min(2),
-  email: z.string().email(),
-  phone: z.string().min(7),
-  service: z.string().optional(),
-  date: z.string().optional(),
-  time: z.string().optional(),
-  message: z.string().optional(),
-  recaptchaToken: z.string().optional(),
-});
+// enquiry (name, email, phone, message) still validates. Email is required
+// except from the landing page.
+const contactSchema = z
+  .object({
+    source: z.enum(["website", LANDING_SOURCE]).optional(),
+    name: z.string().min(2).max(120),
+    email: z.union([z.string().email(), z.literal("")]).optional(),
+    phone: z.string().min(7).max(30),
+    service: z.string().max(120).optional(),
+    date: z.string().max(20).optional(),
+    time: z.string().max(20).optional(),
+    message: z.string().max(4000).optional(),
+    attribution: z.record(z.string(), z.string().max(200)).optional(),
+    recaptchaToken: z.string().optional(),
+  })
+  .refine((d) => d.source === LANDING_SOURCE || !!d.email, { path: ["email"] });
 
 async function isRecaptchaValid(token: string | undefined, secretKey: string) {
   if (!token) return false;
@@ -168,7 +181,14 @@ export async function POST(request: Request) {
   const ccEmails = splitEmails(emailSettings.ccEmails);
   const bccEmails = splitEmails(emailSettings.bccEmails);
 
-  const { name, email, phone, service, date, time, message } = parsed.data;
+  const { name, phone, service, date, time, message } = parsed.data;
+  const email = parsed.data.email || undefined;
+  const fromLanding = parsed.data.source === LANDING_SOURCE;
+  const pageLabel = fromLanding ? "Ladies hair package page" : undefined;
+  // Only the known ad parameters are kept.
+  const attribution = Object.fromEntries(
+    Object.entries(parsed.data.attribution ?? {}).filter(([key, value]) => ATTRIBUTION_KEYS.includes(key) && value)
+  );
 
   // Record the lead first, before any email work. The admin Submissions tab
   // is the system of record, so a mail outage must never lose an enquiry.
@@ -177,19 +197,21 @@ export async function POST(request: Request) {
   let recorded = false;
   try {
     await createSubmission({
-      formType: "appointment",
-      formLabel: "Appointment Request",
+      formType: fromLanding ? "hair-landing-appointment" : "appointment",
+      formLabel: fromLanding ? "Ladies Hair Page — Appointment Request" : "Appointment Request",
       name,
       email,
       phone,
       data: {
         Name: name,
-        Email: email,
+        ...(email ? { Email: email } : {}),
         Phone: phone,
         ...(service ? { Service: service } : {}),
         ...(date ? { "Preferred date": date } : {}),
         ...(time ? { "Preferred time": time } : {}),
         ...(message ? { Message: message } : {}),
+        ...(pageLabel ? { Page: pageLabel } : {}),
+        ...attribution,
       },
     });
     recorded = true;
@@ -215,11 +237,13 @@ export async function POST(request: Request) {
 
   const lines = [
     `Name: ${name}`,
-    `Email: ${email}`,
+    email && `Email: ${email}`,
     `Phone: ${phone}`,
     service && `Service: ${service}`,
     date && `Preferred date: ${formatPreferredDate(date)}`,
     time && `Preferred time: ${time}`,
+    pageLabel && `Page: ${pageLabel}`,
+    ...Object.entries(attribution).map(([key, value]) => `${key}: ${value}`),
     message && `\n${message}`,
   ].filter(Boolean);
 
@@ -229,10 +253,10 @@ export async function POST(request: Request) {
       to: toEmail,
       cc: ccEmails.length ? ccEmails : undefined,
       bcc: bccEmails.length ? bccEmails : undefined,
-      replyTo: emailSettings.replyToEmail || email,
-      subject: service
-        ? `Appointment request: ${service} — ${name}`
-        : `New enquiry from ${name}`,
+      replyTo: emailSettings.replyToEmail || email || undefined,
+      subject: `${fromLanding ? "[Ladies hair page] " : ""}${
+        service ? `Appointment request: ${service} — ${name}` : `New enquiry from ${name}`
+      }`,
       text: lines.join("\n"),
     });
   } catch (error) {
@@ -243,6 +267,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Failed to send message" }, { status: 500 });
     }
   }
+
+  // No email given (the landing page form): nothing to thank them at.
+  if (!email) return NextResponse.json({ success: true });
 
   // Best-effort: the salon already has the lead above, so a failure here
   // shouldn't turn the whole submission into an error for the customer.
