@@ -17,7 +17,6 @@ export const landingConfig = {
     "Hi VR Salon at The Canvas Dubai, I'd like to book a hair appointment. Is a slot available today?",
   whatsappThankYouMessage:
     "Hi, I've just requested an appointment on your website. Is a slot available today at The Canvas Dubai?",
-  email: "info@vrunisexsalon.com",
   address: "The Canvas Dubai, 23 Kuwait Street, Port Rashid, Dubai, UAE",
 };
 
