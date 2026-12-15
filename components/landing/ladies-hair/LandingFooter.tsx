@@ -17,10 +17,6 @@ export default function LandingFooter() {
             <a href={telHref} data-track="phone" data-placement="footer" className="text-(--lh-paper) underline">
               {landingConfig.phoneDisplay}
             </a>
-            {" · "}
-            <a href={`mailto:${landingConfig.email}`} className="text-(--lh-paper) underline">
-              {landingConfig.email}
-            </a>
           </p>
         </div>
         <nav aria-label="Legal" className="flex flex-wrap gap-x-4">

@@ -6,9 +6,10 @@ import Modal from "@/components/shared/Modal";
 import { resultReels, resultsSection, reviews } from "@/lib/landing/ladies-hair";
 import { PlayIcon, SectionHead, Wrap } from "./ui";
 
-// Swipe strips on phones (reels, then reviews); grids from 768px; reels and
-// reviews side by side from 1100px. A reel opens in a player — nothing loads
-// until it's tapped.
+// Swipe strips on phones (reels, then reviews). From 768px the reels fill
+// the full width in one row of four portrait tiles, with the reviews below
+// as one row of three. A reel opens in a player — nothing loads until it's
+// tapped.
 const strip =
   "-mx-4 grid snap-x snap-mandatory grid-flow-col gap-2 overflow-x-auto overscroll-x-contain px-4 pb-1 [scrollbar-width:none] md:mx-0 md:grid-flow-row md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden";
 
@@ -24,8 +25,8 @@ export default function Results() {
           hint={resultsSection.hint}
           hintClassName="text-(--lh-muted) md:hidden"
         />
-        <div className="wide:grid wide:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] wide:items-start wide:gap-5">
-          <div className={`${strip} auto-cols-[132px] md:grid-cols-4`}>
+        <div>
+          <div className={`${strip} auto-cols-[132px] md:grid-cols-4 md:gap-3 wide:gap-4`}>
             {resultReels.map((reel) => (
               <button
                 key={reel.id}
@@ -34,9 +35,9 @@ export default function Results() {
                 data-track="reel"
                 data-placement="results"
                 aria-label={`Play video: ${reel.alt}`}
-                className="relative h-[172px] snap-start overflow-hidden bg-(--lh-navy-2) text-(--lh-paper) md:h-[200px] wide:h-[236px]"
+                className="relative h-[172px] snap-start overflow-hidden bg-(--lh-navy-2) text-(--lh-paper) md:aspect-3/4 md:h-auto"
               >
-                <Image src={reel.poster} alt="" fill sizes="(min-width: 1100px) 160px, (min-width: 768px) 25vw, 132px" className="object-cover" />
+                <Image src={reel.poster} alt="" fill sizes="(min-width: 1100px) 280px, (min-width: 768px) 25vw, 132px" className="object-cover" />
                 <span className="absolute inset-0 bg-black/15" aria-hidden />
                 <span className="absolute inset-0 m-auto grid h-[46px] w-[46px] place-items-center rounded-full border border-(--lh-paper)/85 bg-black/25" aria-hidden>
                   <PlayIcon className="ml-0.5 h-4 w-4" />
@@ -48,7 +49,7 @@ export default function Results() {
             ))}
           </div>
 
-          <div className={`${strip} mt-2.5 auto-cols-[82%] md:grid-cols-3 wide:mt-0 wide:grid-cols-1`}>
+          <div className={`${strip} mt-2.5 auto-cols-[82%] md:mt-4 md:grid-cols-3 md:gap-3 wide:gap-4`}>
             {reviews.map((review) => (
               <figure
                 key={review.name}
