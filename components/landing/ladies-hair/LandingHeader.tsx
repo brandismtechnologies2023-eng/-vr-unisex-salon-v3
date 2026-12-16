@@ -16,6 +16,8 @@ export default function LandingHeader({ placement = "header" }: { placement?: st
             width={24}
             height={38}
             alt=""
+            priority
+            unoptimized
             className="h-[38px] w-6 wide:h-11 wide:w-7"
           />
           <span className="text-[11px] leading-[1.2] font-medium tracking-[.14em] whitespace-nowrap uppercase wide:text-[13px]">

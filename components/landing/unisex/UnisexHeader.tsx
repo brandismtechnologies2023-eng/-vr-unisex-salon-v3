@@ -12,7 +12,9 @@ export default function UnisexHeader() {
     <header className="sticky top-0 z-40 h-[60px] border-b border-(--lc-line-d) bg-(--lc-navy) text-(--lc-paper) min-[1200px]:h-[72px]">
       <Wrap className="flex h-full items-center justify-between gap-3">
         <Link href={UNISEX_PATH} className="flex items-center gap-2.5 no-underline" aria-label="VR Unisex Salon, home">
-          <Image src="/images/landing/unisex/logo-mark.webp" width={24} height={38} alt="" className="h-[38px] w-6 min-[1200px]:h-11 min-[1200px]:w-7" />
+          {/* Loads with the page (not lazily) and as-is: it's a tiny file
+              and the first thing seen, so it shouldn't pop in late. */}
+          <Image src="/images/landing/unisex/logo-mark.webp" width={24} height={38} alt="" priority unoptimized className="h-[38px] w-6 min-[1200px]:h-11 min-[1200px]:w-7" />
           <span className="text-xs leading-[1.2] font-medium tracking-[.16em] whitespace-nowrap uppercase min-[1200px]:text-[13px]">
             VR Unisex Salon
             <small className="mt-[3px] block text-[10px] tracking-[.24em] text-(--lc-rose)">Dubai</small>
