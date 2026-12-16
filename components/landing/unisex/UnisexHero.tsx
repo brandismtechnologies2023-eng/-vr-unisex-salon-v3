@@ -22,7 +22,7 @@ export default function UnisexHero() {
 
       <div className="relative z-[1] col-span-full -mt-[54px] px-5 pb-5 text-center min-[600px]:px-8 min-[900px]:col-span-1 min-[900px]:col-start-2 min-[900px]:row-start-1 min-[900px]:m-0 min-[900px]:self-center min-[900px]:px-[clamp(24px,3.4vw,56px)] min-[900px]:py-10">
         <h1 id="lc-h1" className="mb-2.5 text-[clamp(38px,10.4vw,84px)] min-[900px]:mb-4 min-[900px]:text-[clamp(48px,4.9vw,76px)]">
-          A Unisex Salon <em className="block">in a 5-Star Hotel.</em>
+          A Unisex Salon <em className="block text-[#D4AF37]">in a 5-Star Hotel.</em>
         </h1>
         <p className="mx-auto max-w-[32ch] text-[16.5px] leading-[1.45] text-(--lc-paper)/86 min-[900px]:text-[18.5px]">
           Explore a personally curated package with celebrity hairstylist <b className="font-medium text-(--lc-paper)">Raju</b>.
