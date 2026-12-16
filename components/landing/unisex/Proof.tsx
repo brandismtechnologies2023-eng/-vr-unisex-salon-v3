@@ -156,7 +156,7 @@ export default function Proof() {
           type="button"
           onClick={closeReel}
           aria-label="Close video"
-          className="absolute -top-12 right-0 h-10 w-10 cursor-pointer rounded-full border border-[rgba(251,248,244,.6)] bg-transparent text-2xl leading-none text-(--lc-paper)"
+          className="absolute top-3 right-3 z-10 grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-[rgba(251,248,244,.6)] bg-black/55 text-2xl leading-none text-(--lc-paper) backdrop-blur-sm hover:bg-black/75"
         >
           ×
         </button>
