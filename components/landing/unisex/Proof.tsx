@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { unisexReels, unisexReviews } from "@/lib/landing/unisex";
-import { GoogleIcon, PlayIcon, Wrap, eyebrow } from "./parts";
+import { unisexReels, unisexReviews, unisexTel, unisexWa } from "@/lib/landing/unisex";
+import { GoogleIcon, PhoneIcon, PlayIcon, WaIcon, Wrap, cbtn, eyebrow } from "./parts";
 
 // Real Hair. Real Results.: four 9:16 reel cards (swipe on phones, a
 // staggered row of four from 900px) that open in a full-screen player, then
@@ -137,6 +137,18 @@ export default function Proof() {
               className={`h-[7px] rounded-full transition-all duration-200 ${i === active ? "w-[22px] bg-(--lc-rose)" : "w-[7px] bg-(--lc-line-d)"}`}
             />
           ))}
+        </div>
+
+        {/* The hero's two actions again, centred under the reviews. */}
+        <div className="mt-8 grid grid-cols-[1.2fr_1fr] gap-2 max-[359px]:grid-cols-1 min-[600px]:flex min-[600px]:justify-center min-[600px]:gap-2.5 min-[900px]:mt-14">
+          <a href={unisexWa()} target="_blank" rel="noopener" data-track="whatsapp" data-placement="results" className={cbtn("wa", "min-h-[54px] px-3.5 text-base min-[900px]:px-6")}>
+            <WaIcon />
+            Create My Package
+          </a>
+          <a href={unisexTel} data-track="phone" data-placement="results" className={cbtn("ghost", "min-h-[54px] px-3.5 text-base min-[900px]:px-6")}>
+            <PhoneIcon />
+            Call Now
+          </a>
         </div>
       </Wrap>
 
