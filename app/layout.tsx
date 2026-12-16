@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { siteConfig } from "@/lib/site-config";
 import { getSeoSettings } from "@/lib/content/seo-settings";
@@ -68,6 +69,8 @@ export default function RootLayout({
           />
         </noscript>
         {children}
+        {/* Adds the ad source (UTMs) to WhatsApp messages at tap time. */}
+        <Script src="/js/vr-wa-utm.js" strategy="afterInteractive" />
       </body>
     </html>
   );
