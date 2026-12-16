@@ -38,7 +38,7 @@ export const unisexReels = [
   { caption: "Styling", poster: "/images/gallery/posters/02.jpg", video: "/images/gallery/02.mp4" },
   { caption: "Hair makeover", poster: "/images/gallery/posters/05.jpg", video: "/images/gallery/05.mp4" },
   { caption: "Client story", poster: "/images/gallery/posters/01.jpg", video: "/images/gallery/01.mp4" },
-  { caption: "Hair spa", poster: "/images/gallery/posters/03.jpg", video: "/images/gallery/03.mp4" },
+  { caption: "Keratin Treatment", poster: "/images/gallery/posters/03.jpg", video: "/images/gallery/03.mp4" },
 ];
 
 // Short excerpts of the salon's genuine Google reviews, as in the design.
