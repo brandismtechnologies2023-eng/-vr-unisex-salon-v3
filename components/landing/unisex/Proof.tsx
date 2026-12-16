@@ -92,9 +92,6 @@ export default function Proof() {
               sizes="(min-width: 900px) 280px, (min-width: 600px) 36vw, 62vw"
               className="object-cover transition-transform duration-600 group-hover:scale-[1.04]"
             />
-            <span className="absolute top-3.5 left-4 z-[1] text-[11px] leading-none font-medium tracking-[.2em] text-(--lc-rose)">
-              {String(i + 1).padStart(2, "0")}
-            </span>
             <span className="absolute right-4 bottom-4 left-4 z-[1] font-(family-name:--lc-serif) text-2xl leading-[1.05] font-medium text-(--lc-paper) italic">
               {reel.caption}
             </span>
