@@ -2,7 +2,7 @@ import Image from "next/image";
 import { coupleDeals, unisexConfig, unisexTel, unisexWa } from "@/lib/landing/unisex";
 import { PhoneIcon, WaIcon, Wrap, cbtn, eyebrow } from "./parts";
 
-// Couple deals: arched photo with a "For two" badge, three numbered deals,
+// Couple packages: arched photo with a "For two" badge, three deals,
 // the promise line, and WhatsApp (its own message) + Call.
 export default function CoupleDeals() {
   return (
@@ -21,23 +21,20 @@ export default function CoupleDeals() {
           </span>
         </figure>
         <div>
-          <p className={`${eyebrow} text-(--lc-rose-deep)`}>Couple Deals</p>
+          <p className={`${eyebrow} text-(--lc-rose-deep)`}>Carefully Curated</p>
           <h2 id="lc-couple-h" className="mt-2.5 mb-5 text-[clamp(44px,12vw,72px)]">
-            Pamper <em className="text-(--lc-rose-deep)">together.</em>
+            Couple <em className="text-(--lc-rose-deep)">Packages</em>
           </h2>
-          <ol className="m-0 list-none border-t border-(--lc-line) p-0">
-            {coupleDeals.map((deal, i) => (
+          <ul className="m-0 list-none border-t border-(--lc-line) p-0">
+            {coupleDeals.map((deal) => (
               <li
                 key={deal}
-                className="flex items-baseline gap-4 border-b border-(--lc-line) py-[15px] font-(family-name:--lc-serif) text-[23px] leading-[1.2] font-medium min-[900px]:py-[18px] min-[900px]:text-[27px]"
+                className="border-b border-(--lc-line) py-[15px] font-(family-name:--lc-serif) text-[23px] leading-[1.2] font-medium min-[900px]:py-[18px] min-[900px]:text-[27px]"
               >
-                <span className="w-[22px] flex-none font-(family-name:--lc-sans) text-xs leading-none tracking-[.14em] text-(--lc-rose-deep)">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 {deal}
               </li>
             ))}
-          </ol>
+          </ul>
           <p className="mt-[22px] text-base text-(--lc-muted) min-[900px]:mt-[26px] min-[900px]:text-[17px]">
             We promise the luxury salon experience that you deserve.
           </p>
