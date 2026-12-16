@@ -45,7 +45,7 @@ export default function UnisexHero() {
         >
           <span className="flex-1">
             <b className="mb-0.5 block font-(family-name:--lc-serif) text-[21px] leading-[1.15] font-medium text-(--lc-rose) italic">
-              Plan your visit with your partner.
+              Visiting with your partner?
             </b>{" "}
             We&apos;ve exclusive couple deals for you.
           </span>
