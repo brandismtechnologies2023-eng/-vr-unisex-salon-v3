@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { unisexReels, unisexReviews, unisexTel, unisexWa } from "@/lib/landing/unisex";
-import { GoogleIcon, PhoneIcon, PlayIcon, WaIcon, Wrap, cbtn } from "./parts";
+import { GoogleIcon, PhoneIcon, PlayIcon, WaIcon, RatingPill, Wrap, cbtn } from "./parts";
 
 // Real Hair. Real Results.: four 9:16 reel cards (swipe on phones, a
 // staggered row of four from 900px) that open in a full-screen player, then
@@ -67,6 +67,7 @@ export default function Proof() {
           <p className="max-w-[40ch] text-[16.5px] text-(--lc-paper)/78 min-[900px]:text-lg">
             Watch their transformations and read what they say.
           </p>
+          <RatingPill className="mt-2.5" />
         </div>
       </Wrap>
 

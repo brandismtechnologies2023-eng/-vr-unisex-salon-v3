@@ -1,7 +1,6 @@
 import { heroVideos, unisexTel, unisexWa } from "@/lib/landing/unisex";
 import HeroVideo from "./HeroVideo";
-import { siteConfig } from "@/lib/site-config";
-import { DownIcon, GoogleIcon, PhoneIcon, WaIcon, cbtn } from "./parts";
+import { DownIcon, PhoneIcon, RatingPill, WaIcon, cbtn } from "./parts";
 
 // Hero: two salon videos. Phones: side by side on top, the text overlapping
 // their faded lower edge. From 900px: video | text | video.
@@ -38,13 +37,7 @@ export default function UnisexHero() {
             Call Now
           </a>
         </div>
-        <p className="mx-auto mt-3.5 flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[.06] px-4 py-2 text-[15px] leading-none text-(--lc-paper)/86 min-[900px]:mt-4">
-          <GoogleIcon className="h-[18px] w-[18px]" />
-          <b className="font-medium text-(--lc-paper)">{siteConfig.rating}</b>
-          <span aria-hidden className="tracking-[.08em] text-[#F5B83D]">★★★★★</span>
-          <span className="sr-only">out of 5 stars on</span>
-          Google Ratings
-        </p>
+        <RatingPill className="mx-auto mt-3.5 min-[900px]:mt-4" />
         <a
           href="#couple"
           data-track="scroll"
