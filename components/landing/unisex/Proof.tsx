@@ -141,11 +141,11 @@ export default function Proof() {
 
         {/* The hero's two actions again, centred under the reviews. */}
         <div className="mt-8 grid grid-cols-[1.2fr_1fr] gap-2 max-[359px]:grid-cols-1 min-[600px]:flex min-[600px]:justify-center min-[600px]:gap-2.5 min-[900px]:mt-14">
-          <a href={unisexWa()} target="_blank" rel="noopener" data-track="whatsapp" data-placement="results" className={cbtn("wa", "min-h-[54px] px-3.5 text-base min-[900px]:px-6")}>
+          <a href={unisexWa()} target="_blank" rel="noopener" data-track="whatsapp" data-placement="results" className={cbtn("wa", "min-h-[54px] px-3.5 text-base max-[389px]:gap-1.5 max-[389px]:px-2.5 max-[389px]:text-[14.5px] min-[900px]:px-6")}>
             <WaIcon />
             Create My Package
           </a>
-          <a href={unisexTel} data-track="phone" data-placement="results" className={cbtn("ghost", "min-h-[54px] px-3.5 text-base min-[900px]:px-6")}>
+          <a href={unisexTel} data-track="phone" data-placement="results" className={cbtn("ghost", "min-h-[54px] px-3.5 text-base max-[389px]:gap-1.5 max-[389px]:px-2.5 max-[389px]:text-[14.5px] min-[900px]:px-6")}>
             <PhoneIcon />
             Call Now
           </a>

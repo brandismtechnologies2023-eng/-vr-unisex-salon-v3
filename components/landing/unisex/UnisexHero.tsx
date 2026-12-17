@@ -1,6 +1,7 @@
 import { heroVideos, unisexTel, unisexWa } from "@/lib/landing/unisex";
 import HeroVideo from "./HeroVideo";
-import { DownIcon, PhoneIcon, WaIcon, cbtn } from "./parts";
+import { siteConfig } from "@/lib/site-config";
+import { DownIcon, GoogleIcon, PhoneIcon, WaIcon, cbtn } from "./parts";
 
 // Hero: two salon videos. Phones: side by side on top, the text overlapping
 // their faded lower edge. From 900px: video | text | video.
@@ -28,15 +29,22 @@ export default function UnisexHero() {
           Explore a personally curated package with celebrity hairstylist <b className="font-medium text-(--lc-paper)">Raju</b>.
         </p>
         <div className="mt-[18px] grid grid-cols-[1.2fr_1fr] gap-2 max-[359px]:grid-cols-1 min-[900px]:mt-[30px] min-[900px]:grid-cols-[auto_auto] min-[900px]:justify-center min-[900px]:gap-2.5">
-          <a href={unisexWa()} target="_blank" rel="noopener" data-track="whatsapp" data-placement="hero" className={cbtn("wa", "min-h-[54px] px-3.5 text-base min-[900px]:px-6")}>
+          <a href={unisexWa()} target="_blank" rel="noopener" data-track="whatsapp" data-placement="hero" className={cbtn("wa", "min-h-[54px] px-3.5 text-base max-[389px]:gap-1.5 max-[389px]:px-2.5 max-[389px]:text-[14.5px] min-[900px]:px-6")}>
             <WaIcon />
             Create My Package
           </a>
-          <a href={unisexTel} data-track="phone" data-placement="hero" className={cbtn("ghost", "min-h-[54px] px-3.5 text-base min-[900px]:px-6")}>
+          <a href={unisexTel} data-track="phone" data-placement="hero" className={cbtn("ghost", "min-h-[54px] px-3.5 text-base max-[389px]:gap-1.5 max-[389px]:px-2.5 max-[389px]:text-[14.5px] min-[900px]:px-6")}>
             <PhoneIcon />
             Call Now
           </a>
         </div>
+        <p className="mx-auto mt-3.5 flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[.06] px-4 py-2 text-[15px] leading-none text-(--lc-paper)/86 min-[900px]:mt-4">
+          <GoogleIcon className="h-[18px] w-[18px]" />
+          <b className="font-medium text-(--lc-paper)">{siteConfig.rating}</b>
+          <span aria-hidden className="tracking-[.08em] text-[#F5B83D]">★★★★★</span>
+          <span className="sr-only">out of 5 stars on</span>
+          Google Ratings
+        </p>
         <a
           href="#couple"
           data-track="scroll"
