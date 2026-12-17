@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { siteConfig } from "@/lib/site-config";
 
 // Shared bits for the Option C landing page. Breakpoints follow the design:
 // 600, 900 and 1200px. Colours are CSS variables set by the route's layout.
@@ -52,3 +53,16 @@ export const GoogleIcon = ({ className = "h-3.5 w-3.5" }: { className?: string }
     <path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4Z" />
   </svg>
 );
+
+// "G 4.9 ★★★★★ Google Ratings" pill, used in the hero and above the reels.
+export function RatingPill({ className = "" }: { className?: string }) {
+  return (
+    <p className={`flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[.06] px-4 py-2 text-[15px] leading-none text-(--lc-paper)/86 ${className}`}>
+      <GoogleIcon className="h-[18px] w-[18px]" />
+      <b className="font-medium text-(--lc-paper)">{siteConfig.rating}</b>
+      <span aria-hidden className="tracking-[.08em] text-[#F5B83D]">★★★★★</span>
+      <span className="sr-only">out of 5 stars on</span>
+      Google Ratings
+    </p>
+  );
+}
