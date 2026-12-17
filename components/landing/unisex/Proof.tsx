@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { unisexReels, unisexReviews, unisexTel, unisexWa } from "@/lib/landing/unisex";
-import { GoogleIcon, PhoneIcon, PlayIcon, WaIcon, Wrap, cbtn, eyebrow } from "./parts";
+import { GoogleIcon, PhoneIcon, PlayIcon, WaIcon, Wrap, cbtn } from "./parts";
 
 // Real Hair. Real Results.: four 9:16 reel cards (swipe on phones, a
 // staggered row of four from 900px) that open in a full-screen player, then
@@ -61,10 +61,12 @@ export default function Proof() {
     <section aria-labelledby="lc-proof-h" className="overflow-hidden bg-(--lc-navy) pt-14 pb-[52px] text-(--lc-paper) min-[900px]:pt-[100px] min-[900px]:pb-24">
       <Wrap>
         <div className="mb-[26px] flex flex-col gap-2.5 min-[900px]:mb-11">
-          <p className={`${eyebrow} text-(--lc-rose)`}>Our Work</p>
           <h2 id="lc-proof-h" className="text-[clamp(40px,10.5vw,68px)]">
-            Real Hair. <em>Real Results.</em>
+            Loved by <em className="block">Our Customers</em>
           </h2>
+          <p className="max-w-[40ch] text-[16.5px] text-(--lc-paper)/78 min-[900px]:text-lg">
+            Watch their transformations and read what they say.
+          </p>
         </div>
       </Wrap>
 
