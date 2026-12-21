@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
 import type ReCAPTCHAType from "react-google-recaptcha";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -129,6 +130,7 @@ const ReCAPTCHA = dynamic(() => import("react-google-recaptcha"), {
 }) as unknown as typeof import("react-google-recaptcha").default;
 
 export default function AppointmentForm() {
+  const router = useRouter();
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [country, setCountry] = useState<CountryCode>("AE");
   const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
@@ -185,6 +187,9 @@ export default function AppointmentForm() {
       setCountry("AE");
       setRecaptchaToken(null);
       recaptchaRef.current?.reset();
+      // Booking confirmation lives on its own page (also a clean URL for ad
+      // conversion goals). The ladies hair landing page has its own.
+      router.push("/thank-you");
     } catch {
       setStatus("error");
       setRecaptchaToken(null);
