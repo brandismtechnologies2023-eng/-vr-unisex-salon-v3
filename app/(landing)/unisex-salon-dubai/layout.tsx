@@ -1,5 +1,4 @@
 import localFont from "next/font/local";
-import ContactClickTracker from "@/components/shared/ContactClickTracker";
 import UnisexFooter from "@/components/landing/unisex/UnisexFooter";
 import UnisexHeader from "@/components/landing/unisex/UnisexHeader";
 import UnisexTracker from "@/components/landing/unisex/UnisexTracker";
@@ -49,7 +48,6 @@ export default function UnisexLandingLayout({ children }: { children: React.Reac
       </main>
       <UnisexFooter />
       <UnisexTracker />
-      <ContactClickTracker />
     </div>
   );
 }

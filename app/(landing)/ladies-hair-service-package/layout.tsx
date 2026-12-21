@@ -1,5 +1,4 @@
 import localFont from "next/font/local";
-import ContactClickTracker from "@/components/shared/ContactClickTracker";
 import LandingFooter from "@/components/landing/ladies-hair/LandingFooter";
 import LandingHeader from "@/components/landing/ladies-hair/LandingHeader";
 import LandingTracker from "@/components/landing/ladies-hair/LandingTracker";
@@ -48,7 +47,6 @@ export default function LadiesHairLandingLayout({ children }: { children: React.
       </main>
       <LandingFooter />
       <LandingTracker />
-      <ContactClickTracker />
     </div>
   );
 }

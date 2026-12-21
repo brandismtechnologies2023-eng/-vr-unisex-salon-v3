@@ -8,7 +8,6 @@ import { ChevronDown } from "lucide-react";
 import type ReCAPTCHAType from "react-google-recaptcha";
 import { THANK_YOU_PATH, booking, telHref, waLink } from "@/lib/landing/ladies-hair";
 import { ATTRIBUTION_PARAMS, PENDING_LEAD_KEY, trackLanding } from "@/lib/landing/track";
-import { trackAppointmentScheduled, trackLeadCreated } from "@/lib/openai-pixel";
 import { PhoneIcon, WaIcon, btn } from "./ui";
 
 // Google's reCAPTCHA script is large, so it loads only with the sheet.
@@ -153,9 +152,6 @@ export default function BookingSheet() {
       });
       if (!res.ok) throw new Error(String(res.status));
 
-      // Same conversion signals as the site's main appointment form.
-      trackLeadCreated();
-      trackAppointmentScheduled();
       const w = window as unknown as { dataLayer?: unknown[] };
       w.dataLayer = w.dataLayer || [];
       w.dataLayer.push({ event: "appointment_form_success" });

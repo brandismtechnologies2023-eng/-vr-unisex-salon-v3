@@ -3,8 +3,7 @@ import { WhatsAppIcon } from "@/components/shared/SocialIcons";
 import { siteConfig, telLink, whatsappLink } from "@/lib/site-config";
 
 // Always-visible WhatsApp and call shortcuts, bottom-right on every public
-// page. Clicks are counted by ContactClickTracker like any other WhatsApp or
-// phone link. Same 44px size as the scroll-to-top button, with a solid white
+// page. Same 44px size as the scroll-to-top button, with a solid white
 // border that looks the same on light and dark sections.
 const buttonBase =
   "group relative flex h-11 w-11 items-center justify-center rounded-full border-2 border-white shadow-lg shadow-black/25 transition-transform duration-200 hover:scale-105 focus-visible:scale-105 focus-visible:outline-none";

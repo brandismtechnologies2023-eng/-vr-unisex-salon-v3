@@ -2,7 +2,6 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import GlobalBreadcrumb from "@/components/layout/GlobalBreadcrumb";
 import ScrollToTop from "@/components/shared/ScrollToTop";
-import ContactClickTracker from "@/components/shared/ContactClickTracker";
 import FloatingContactButtons from "@/components/shared/FloatingContactButtons";
 
 // Chrome for the public-facing site. The admin panel deliberately sits
@@ -20,7 +19,6 @@ export default function PublicLayout({
       <Footer />
       <ScrollToTop />
       <FloatingContactButtons />
-      <ContactClickTracker />
     </>
   );
 }
