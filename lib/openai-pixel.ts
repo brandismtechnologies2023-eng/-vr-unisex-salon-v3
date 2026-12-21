@@ -1,6 +1,6 @@
-// Event calls for the OpenAI Pixel. The setup script in app/layout.tsx puts
-// a queueing `oaiq` on window before the SDK loads, so calls made early are
-// kept; if the script is blocked (e.g. by an ad blocker) they are skipped.
+// Event calls for the OpenAI Pixel. The pixel itself (the `oaiq` setup and
+// SDK) is loaded by Google Tag Manager, not by the site code; if it isn't
+// loaded (e.g. blocked by an ad blocker) these calls are skipped.
 
 export const OPENAI_PIXEL_ID = "NAPxKbKzoH6APwXQ73PoTx";
 

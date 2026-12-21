@@ -5,7 +5,6 @@ import "./globals.css";
 import { siteConfig } from "@/lib/site-config";
 import { getSeoSettings } from "@/lib/content/seo-settings";
 import { getSetting } from "@/lib/content/settings";
-import { OPENAI_PIXEL_ID } from "@/lib/openai-pixel";
 
 // Only the weights the UI actually uses — 300/800 were loaded but never
 // applied, costing two extra render-blocking font files.
@@ -49,12 +48,6 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`,
-          }}
-        />
-        {/* OpenAI Pixel — one setup script per page */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"${OPENAI_PIXEL_ID}",debug:true});`,
           }}
         />
       </head>
