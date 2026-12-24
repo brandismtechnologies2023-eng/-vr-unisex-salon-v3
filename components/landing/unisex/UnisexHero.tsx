@@ -28,11 +28,11 @@ export default function UnisexHero() {
           Explore a personally curated package with celebrity hairstylist <b className="font-medium text-(--lc-paper)">Raju</b>.
         </p>
         <div className="mt-[18px] grid grid-cols-[1.2fr_1fr] gap-2 max-[359px]:grid-cols-1 min-[900px]:mt-[30px] min-[900px]:grid-cols-[auto_auto] min-[900px]:justify-center min-[900px]:gap-2.5">
-          <a href={unisexWa()} target="_blank" rel="noopener" data-track="whatsapp" data-placement="hero" className={cbtn("wa", "min-h-[54px] px-3.5 text-base max-[389px]:gap-1.5 max-[389px]:px-2.5 max-[389px]:text-[14.5px] min-[900px]:px-6")}>
+          <a href={unisexWa()} target="_blank" rel="noopener" data-track="whatsapp" data-placement="hero" className={cbtn("wa", "min-h-[54px] px-3.5 text-base max-[413px]:gap-1.5 max-[413px]:px-2.5 max-[413px]:text-[14.5px] min-[900px]:px-6")}>
             <WaIcon />
-            Create My Package
+            Enquire on WhatsApp
           </a>
-          <a href={unisexTel} data-track="phone" data-placement="hero" className={cbtn("ghost", "min-h-[54px] px-3.5 text-base max-[389px]:gap-1.5 max-[389px]:px-2.5 max-[389px]:text-[14.5px] min-[900px]:px-6")}>
+          <a href={unisexTel} data-track="phone" data-placement="hero" className={cbtn("ghost", "min-h-[54px] px-3.5 text-base max-[413px]:gap-1.5 max-[413px]:px-2.5 max-[413px]:text-[14.5px] min-[900px]:px-6")}>
             <PhoneIcon />
             Call Now
           </a>
