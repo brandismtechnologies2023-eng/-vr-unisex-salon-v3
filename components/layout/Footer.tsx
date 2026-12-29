@@ -132,16 +132,33 @@ export default async function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10">
+      <div id="footer-bottom" className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-2 px-4 py-6 text-xs text-zinc-500 sm:flex-row sm:justify-between sm:px-6 lg:px-8">
           <p>
             © {new Date().getFullYear()} {content.copyrightLine}
           </p>
-          {content.privacyPolicyLabel && (
-            <Link href="/privacy-policy" className="hover:text-primary">
-              {content.privacyPolicyLabel}
-            </Link>
-          )}
+          <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-5">
+            {content.privacyPolicyLabel && (
+              <Link href="/privacy-policy" className="hover:text-primary">
+                {content.privacyPolicyLabel}
+              </Link>
+            )}
+            <a
+              href="https://brandismtechnologies.com/"
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-2 hover:text-primary"
+            >
+              Website Designed by
+              <Image
+                src="/images/brandism-logo.webp"
+                alt="Brandism Technologies"
+                width={26}
+                height={26}
+                className="h-[26px] w-[26px]"
+              />
+            </a>
+          </div>
         </div>
       </div>
     </footer>
