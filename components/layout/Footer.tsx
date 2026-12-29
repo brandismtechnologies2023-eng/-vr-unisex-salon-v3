@@ -20,7 +20,7 @@ export default async function Footer() {
 
   return (
     <footer className="bg-secondary text-zinc-300">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-[0.7fr_0.4fr_2fr_1.2fr] lg:px-8">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 py-16 pr-16 pl-4 sm:pl-6 md:grid-cols-2 lg:grid-cols-[0.7fr_0.4fr_2fr_1.2fr] lg:pl-8 min-[1400px]:pr-8">
         {/* Column 1 */}
         <div>
           <Link href="/" className="flex items-center gap-2">
